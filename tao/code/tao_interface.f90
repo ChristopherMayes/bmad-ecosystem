@@ -334,7 +334,7 @@ function tao_evaluate_tune (q_str, q0, delta_input) result (q_val)
 end function
 
 subroutine tao_evaluate_element_parameters (err, param_name, values, print_err, dflt_ele, &
-                                              dflt_source, dflt_component, dflt_uni, eval_point, info)
+                                              dflt_source, dflt_component, dflt_uni, dflt_eval_point, info, drop_slaves)
   import
   implicit none
   type (ele_struct), pointer, optional :: dflt_ele
@@ -343,9 +343,10 @@ type (tao_expression_info_struct), allocatable, optional :: info(:)
   character(*) dflt_source
   character(*), optional :: dflt_component
   real(rp), allocatable :: values(:)
-  integer, optional :: dflt_uni, eval_point
+  integer, optional :: dflt_uni, dflt_eval_point
   logical err
   logical :: print_err
+  logical, optional :: drop_slaves
 end subroutine
 
 recursive &
@@ -807,6 +808,18 @@ subroutine tao_run_cmd (which, abort)
   logical abort
 end subroutine
 
+subroutine tao_run_program (command, lines, err)
+  implicit none
+  character(*) command, lines(:)
+  logical, optional :: err
+end subroutine
+
+subroutine tao_run_python_script (script, lines, err)
+  implicit none
+  character(*) script, lines(:)
+  logical, optional :: err
+end subroutine
+
 subroutine tao_scale_ping_data (u)
   import
   implicit none
@@ -933,6 +946,13 @@ end subroutine
 subroutine tao_show_cmd (what)
   implicit none
   character(*) what
+end subroutine
+
+subroutine tao_show_this_capture (what, result_id, lines, nl)
+  implicit none
+  character(*) what, result_id
+  character(*), allocatable :: lines(:)
+  integer nl
 end subroutine
 
 subroutine tao_show_this (what, result_id, lines, nl)
