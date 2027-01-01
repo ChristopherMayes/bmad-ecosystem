@@ -22,6 +22,12 @@ def pytest_addoption(parser: pytest.Parser):
         default=str(DEFAULT_BIN_DIR),
         help="Bmad binary directory, which should include 'tao' and the other regression tests",
     )
+    parser.addoption(
+        "--bunch-engine",
+        action="store",
+        default="cpu64,cpu32",
+        help="Backends of the bunch engine for test_bunch_engine_tao.py: of cpu64, cpu32, gpu64, gpu32",
+    )
 
 
 @pytest.fixture(scope="module")

@@ -79,6 +79,11 @@ if (s%global%track_type /= 'single' .and. s%global%track_type /= 'beam') then
   s%global%track_type = 'single'
 endif
 
+if (all(s%global%bunch_engine /= tao_bunch_engine_name)) then
+  call out_io (s_error$, r_name, 'UNKNOWN BUNCH_ENGINE: ' // quote(s%global%bunch_engine), 'DEFAULTING TO "standard"')
+  s%global%bunch_engine = 'standard'
+endif
+
 if (s%global%track_type == 'beam' .and. count(s%u(:)%beam%track_beam_in_universe) == 0) then
   call out_io (s_error$, r_name, 'BEAM TRACKING CANNOT BE DONE UNLESS A TAO_BEAM_INIT NAMELIST HAS', &
                                  'BEEN DEFINED IN THE APPROPRIATE INIT FILE.')
