@@ -6,6 +6,8 @@ implicit none
 ! Fortran 2008
 integer, parameter, private :: dp = REAL64
 
+integer, save :: fft_n_thread = 1     ! What fft_cache_init has given to fftw_plan_with_nthreads. 1 is the default of FFTW.
+
 contains
 
 
@@ -121,6 +123,7 @@ if (.not. initialized) then
   initialized = .true.
   !$ n_threads = omp_get_max_threads()
   !$ if (n_threads > 1) call fftw_plan_with_nthreads(n_threads)
+  !$ if (n_threads > 1) fft_n_thread = n_threads
 endif
 !$OMP END CRITICAL (fft_cache_init_lock)
 end subroutine

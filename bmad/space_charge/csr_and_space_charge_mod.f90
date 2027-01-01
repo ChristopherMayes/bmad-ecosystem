@@ -136,8 +136,8 @@ type (csr_struct), pointer, private :: csr_csr_ptr
 type (csr_ele_info_struct), pointer, private :: csr_einfo_s_ptr
 !$OMP THREADPRIVATE(csr_kick1_ptr, csr_csr_ptr, csr_einfo_s_ptr)
 
-private csr_spline_slope, csr_large_angle_warn, csr_centroid_r, csr_centroid_dir, csr_centroid_curvature, csr_angle_calc
-private csr_plate_calc, csr_perp_sum_calc, csr_perp_len
+private csr_spline_slope, csr_centroid_r, csr_centroid_dir, csr_centroid_curvature, csr_angle_calc
+private csr_perp_sum_calc, csr_perp_len
 
 contains
 
