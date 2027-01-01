@@ -1,0 +1,23 @@
+! Multipass cavities in absolute time: three passes of the low-energy linac through one cavity module, with a standing-wave
+! and a traveling-wave cavity, errors, an rfcavity, and a cavity cut by a marker. The path between the passes is
+! not a whole number of RF periods; phi0_multipass, which relative time uses and absolute time ignores, makes up for it.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 10e6
+bmad_com[absolute_time_tracking] = T
+beginning[beta_a] = 8
+beginning[beta_b] = 8
+c1: lcavity, l = 1.038, rf_frequency = 1.3e9, voltage = 8e6, phi0 = -0.03, n_cell = 9
+c2: lcavity, l = 1.038, rf_frequency = 1.3e9, voltage = 8e6, phi0 = 0.02, voltage_err = 3e4, phi0_err = 1e-3, &
+             x_offset = 2e-4, y_pitch = 1e-4, n_rf_steps = 20
+c3: lcavity, l = 0.6, rf_frequency = 3.9e9, voltage = -2e6, phi0 = 0.05, cavity_type = traveling_wave, y_offset = -1e-4
+c4: lcavity, l = 1.2, rf_frequency = 1.3e9, voltage = 5e6, phi0 = -0.06
+r1: rfcavity, l = 0.5, rf_frequency = 1.3e9, voltage = 1e6, phi0 = 0.2
+q1: quadrupole, l = 0.2, k1 = 2.0
+q2: quadrupole, l = 0.2, k1 = -2.0, x_offset = 1e-4
+d: drift, l = 0.3
+m1: marker, superimpose, ref = c4, offset = 0.1
+module: line[multipass] = (c1, d, c2, d, c3, d, r1)
+lat: line = (d, c4, d, q1, module, d, q2, d, q1, d, c4, module, d, q2, d, q1, d, module, d, q2, d, c4)
+use, lat

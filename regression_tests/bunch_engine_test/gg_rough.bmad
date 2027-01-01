@@ -1,0 +1,7 @@
+! Adaptive Runge-Kutta through Bmad's regression-test generalized gradient map, which is piecewise in s with
+! two derivatives. The step controller is then sensitive to roundoff: Bmad run twice with its tolerance
+! changed in the tenth digit differs by 1e-5 of the beam size, and the kernels differ from Bmad by as much.
+call, file = gg.bmad
+e3: em_field, l = 1.4, tracking_method = runge_kutta, call::gg_em.bmad
+rough_line: line = (d, e3, d)
+use, rough_line

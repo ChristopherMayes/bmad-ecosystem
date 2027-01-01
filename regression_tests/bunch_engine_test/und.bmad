@@ -1,0 +1,15 @@
+! An undulator line: planar wigglers (bmad_standard) between quadrupoles, with offsets.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 1e9
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+u1: wiggler, l = 2.4, l_period = 0.03, b_max = 1.0, field_calc = planar_model, tracking_method = bmad_standard
+u2: wiggler, l = 2.4, l_period = 0.03, b_max = 1.0, field_calc = planar_model, tracking_method = bmad_standard, x_offset = 1e-4, y_offset = 5e-5, y_pitch = 2e-5
+u3: wiggler, l = 2.4, l_period = 0.04, b_max = 0.8, kx = 20, field_calc = planar_model, tracking_method = bmad_standard, tilt = 1e-3
+q1: quadrupole, l = 0.1, k1 = 3.0
+q2: quadrupole, l = 0.1, k1 = -3.0
+d: drift, l = 0.2
+lat: line = (u1, d, q1, d, u2, d, q2, d, u3, d, q1, d, u1, d, q2, d, u2, d)
+use, lat

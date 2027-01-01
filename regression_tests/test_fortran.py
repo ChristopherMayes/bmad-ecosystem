@@ -31,6 +31,7 @@ fortran_tests = pytest.mark.parametrize(
         pytest.param("bbu_test"),
         pytest.param("beam_test"),
         pytest.param("bookkeeper_test"),
+        pytest.param("bunch_engine_test"),
         pytest.param(
             "cathode_sc_test", marks=pytest.mark.skip(reason="TODO reason here")
         ),

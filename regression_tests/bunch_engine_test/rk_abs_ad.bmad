@@ -1,0 +1,6 @@
+! rk_abs.bmad with adaptive steps through the rz map. The map is linear between its points, so the step sizes follow the kinks and
+! round-off grows: Bmad itself moves by as much as the kernels differ from it when its tolerance is changed in the tenth digit.
+call, file = rk_abs.bmad
+cav_rz[tracking_method] = runge_kutta
+bmad_com[rel_tol_adaptive_tracking] = 1e-6
+bmad_com[abs_tol_adaptive_tracking] = 1e-8

@@ -1,0 +1,5 @@
+! The CSR chicane with so many bins that the engine shares out the search for the source points among the threads, in blocks of
+! bins, and folds the wake with the charge by FFT. Longer steps, since this is slow in Bmad.
+call, file = chicane.bmad
+space_charge_com[n_bin] = 500
+space_charge_com[ds_track_step] = 0.1

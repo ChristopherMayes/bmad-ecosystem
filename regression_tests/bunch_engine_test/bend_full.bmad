@@ -1,0 +1,20 @@
+! Bends with the full fringe (exact_bend_edge_kick): plain, with fint, gradient, dg, large edge angles,
+! misalignment, edges at one end only, a combined pole face angle of zero, and rectangular bends as in LCLS.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 1.35e8
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+d: drift, l = 0.4
+f1: sbend, l = 0.4, angle = 0.08, e1 = 0.02, e2 = 0.03, fringe_type = full
+f2: sbend, l = 0.2, angle = 0.09, e1 = 0, e2 = 0.09, fint = 0.5, hgap = 0.015, fringe_type = full
+f3: sbend, l = 0.2, angle = -0.09, e1 = -0.09, e2 = 0, fint = 0.45, hgap = 0.015, fringe_type = full
+f4: sbend, l = 0.6, angle = 0.3, e1 = 0.35, e2 = -0.1, fint = 0.5, hgap = 0.02, fringe_type = full
+f5: sbend, l = 0.6, angle = -0.3, e1 = -0.2, e2 = -0.3, k1 = 0.8, fint = 0.5, hgap = 0.02, fringe_type = full
+f6: sbend, l = 0.5, angle = 0.05, dg = 3e-3, e1 = 0.1, e2 = 0.02, x_offset = 2e-4, y_pitch = 1e-4, roll = 1e-3, fringe_type = full
+f7: sbend, l = 0.5, angle = 0.05, e1 = 0.1, e2 = 0.1, ref_tilt = 1.5707963267949, fringe_at = exit_end, fringe_type = full
+q: quadrupole, l = 0.2, k1 = -1.0
+q2: quadrupole, l = 0.2, k1 = 1.1
+lat: line = (f1, d, f2, d, q, f3, d, f4, d, q2, f5, d, f6, q, d, f7, d)
+use, lat

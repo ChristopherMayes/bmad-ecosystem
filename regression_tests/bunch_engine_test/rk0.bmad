@@ -1,0 +1,24 @@
+! Runge-Kutta on elements that Bmad does not integrate: zero length (track_a_zero_length_element) and patches.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[p0c] = 1e9
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+
+d: drift, l = 0.3
+z0: drift, l = 0, tracking_method = runge_kutta
+zq: quadrupole, l = 0, b1 = 0.3, tracking_method = runge_kutta, x_offset = 2e-4, tilt = 0.01, b2 = 0.2, hkick = 1e-5
+zs: sextupole, l = 0, b2 = 4, tracking_method = fixed_step_runge_kutta, y_offset = 1e-4, a1 = 0.01
+zo: octupole, l = 0, b3 = 30, tracking_method = runge_kutta
+zk: kicker, l = 0, hkick = 1e-4, vkick = -5e-5, tracking_method = runge_kutta
+zh: hkicker, l = 0, kick = 2e-5, tracking_method = runge_kutta
+zm: monitor, l = 0, tracking_method = runge_kutta, x_limit = 0.03, y_limit = 0.03
+zc: rfcavity, l = 0, voltage = 2e5, rf_frequency = 1.3e9, phi0 = 0.1, tracking_method = runge_kutta
+p1: patch, x_offset = 1e-3, y_offset = -5e-4, x_pitch = 2e-3, y_pitch = -1e-3, tilt = 0.05, z_offset = 0.2, tracking_method = runge_kutta
+p2: patch, x_offset = -1e-3, x_pitch = -2e-3, z_offset = 0.1, t_offset = 1e-13, tracking_method = runge_kutta
+p3: patch, y_pitch = 1e-3, tracking_method = runge_kutta
+q: quadrupole, l = 0.3, k1 = 1, tracking_method = runge_kutta
+
+rk0_line: line = (d, z0, zq, d, zs, d, zo, zk, d, zh, zm, zc, d, p1, d, q, p2, d, p3, d)
+use, rk0_line

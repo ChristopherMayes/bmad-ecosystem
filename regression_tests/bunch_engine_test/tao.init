@@ -1,0 +1,27 @@
+! For test_bunch_engine_tao.py: Tao with a beam on a lattice of this directory.
+! The lattice file is given on the command line.
+
+&tao_start
+/
+
+&tao_design_lattice
+  n_universes = 1
+/
+
+&tao_params
+  global%track_type = 'single'
+/
+
+&tao_beam_init
+  ix_universe = 1
+  saved_at = 'quadrupole::*, END'
+  dump_at = 'BEGINNING, quadrupole::*, END'
+  beam_init%n_particle = 1000
+  beam_init%random_engine = 'quasi'
+  beam_init%a_norm_emit = 1e-6
+  beam_init%b_norm_emit = 1e-6
+  beam_init%n_bunch = 1
+  beam_init%bunch_charge = 1e-9
+  beam_init%sig_pz = 1e-3
+  beam_init%sig_z = 5e-4
+/

@@ -1,0 +1,25 @@
+! Runge-Kutta through cavities with the bmad_standard field: standing wave (both longitudinal modes) and
+! traveling wave, lcavity and rfcavity, fixed and adaptive steps, with offsets and a superimposed marker.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 10e6
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+
+d: drift, l = 0.3
+c1: lcavity, l = 1.0, rf_frequency = 1.3e9, voltage = 12e6, phi0 = -0.02, tracking_method = runge_kutta
+c2: lcavity, l = 1.0, rf_frequency = 1.3e9, voltage = 12e6, phi0 = 0.03, longitudinal_mode = 1, &
+    tracking_method = fixed_step_runge_kutta, ds_step = 0.01, x_offset = 2e-4, y_pitch = 1e-4
+c3: lcavity, l = 0.8, rf_frequency = 2.856e9, voltage = 8e6, phi0 = 0.01, cavity_type = traveling_wave, tracking_method = runge_kutta
+c4: lcavity, l = 1.0, rf_frequency = 1.3e9, voltage = 10e6, phi0 = -0.04, voltage_err = 2e4, phi0_err = 1e-3, &
+    tracking_method = fixed_step_runge_kutta, ds_step = 0.02
+r1: rfcavity, l = 0.5, rf_frequency = 1.3e9, voltage = 1e6, phi0 = 0.2, tracking_method = runge_kutta
+r2: rfcavity, l = 0.5, rf_frequency = 3.9e9, voltage = 5e5, phi0 = 0.1, &
+    tracking_method = fixed_step_runge_kutta, ds_step = 0.01, y_offset = 1e-4
+q1: quadrupole, l = 0.2, k1 = 3
+q2: quadrupole, l = 0.2, k1 = -3
+m1: marker, superimpose, ref = c4, offset = 0.1
+
+rk_cav_line: line = (d, c1, d, q1, d, c2, d, q2, d, c3, d, r1, d, q1, d, c4, d, r2, d)
+use, rk_cav_line

@@ -1,0 +1,26 @@
+! CSR with an orbit that is not in a plane: horizontal, tilted and vertical bends, a patch that turns the line in both
+! planes, and between them orbit jumps of a gkicker and a match element. The source points of the bins lie behind all of
+! these, and the fast source search of the engine has to take them: no kick table is left to Bmad. The gkicker and the
+! match element themselves are tracked by Bmad.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 100e6
+beginning[beta_a] = 20
+beginning[beta_b] = 20
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.02
+space_charge_com[n_bin] = 60
+b1: rbend, l = 0.3, angle = 0.06
+b2: rbend, l = 0.3, angle = -0.06, ref_tilt = 0.7
+b3: rbend, l = 0.3, angle = 0.05, ref_tilt = pi/2
+d1: drift, l = 0.3
+p1: patch, z_offset = 0.2, y_offset = 5e-4, x_pitch = 2e-3, y_pitch = 1e-3
+g1: gkicker, x_kick = 2e-4, y_kick = -3e-4, py_kick = 2e-4
+m1: match, x1 = 1e-4, y1 = 2e-4, beta_a0 = 20, beta_b0 = 20, beta_a1 = 20, beta_b1 = 20
+k1: kicker, l = 0.1, vkick = 1e-3
+mk: marker
+qf: quadrupole, l = 0.2, k1 = 1.2, tilt = 0.3
+lat: line = (d1, b1, d1, b2, g1, d1, b3, p1, mk, b1, m1, d1, k1, b3, d1, qf, d1)
+use, lat
+*[csr_method] = 1_dim

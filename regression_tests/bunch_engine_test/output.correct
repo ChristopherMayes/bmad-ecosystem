@@ -1,0 +1,1539 @@
+"basic-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu64-state" ABS 0      0      0      0      0      0
+"basic-cpu64-lost" ABS 0      0      0      0      0
+"basic-one-thread" ABS 0      0
+"basic-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu64-any-state" ABS 0      0      0      0      0      0
+"basic-cpu64-any-lost" ABS 0      0      0      0      0
+"basic-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu32-state" ABS 0      0      0      0      0      0
+"basic-cpu32-lost" ABS 0      0      0      0      0
+"basic-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic-cpu32-any-state" ABS 0      0      0      0      0      0
+"basic-cpu32-any-lost" ABS 0      0      0      0      0
+"basic-cdev64-twin" ABS 0      0      0
+"basic-cdev32-twin" ABS 0      0      0
+"basic-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic-hook-state" ABS 0      0      0      0      0      0
+"basic-hook-lost" ABS 0      0      0      0      0
+"basic-by-bmad" ABS 0      1      1
+"basic-csr-tables" ABS 0     28      0      0      0      0      0
+"basic-why-1" STR "SQ: element type Sol_Quad"
+"basic-alive" ABS 0    880
+"basic_w-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu64-state" ABS 0      0      0      0      0      0
+"basic_w-cpu64-lost" ABS 0      0      0      0      0
+"basic_w-one-thread" ABS 0      0
+"basic_w-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu64-any-state" ABS 0      0      0      0      0      0
+"basic_w-cpu64-any-lost" ABS 0      0      0      0      0
+"basic_w-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu32-state" ABS 0      0      0      0      0      0
+"basic_w-cpu32-lost" ABS 0      0      0      0      0
+"basic_w-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic_w-cpu32-any-state" ABS 0      0      0      0      0      0
+"basic_w-cpu32-any-lost" ABS 0      0      0      0      0
+"basic_w-cdev64-twin" ABS 0      0      0
+"basic_w-cdev32-twin" ABS 0      0      0
+"basic_w-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_w-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_w-hook-state" ABS 0      0      0      0      0      0
+"basic_w-hook-lost" ABS 0      0      0      0      0
+"basic_w-by-bmad" ABS 0      1      1
+"basic_w-csr-tables" ABS 0     28      0      0      0      0      0
+"basic_w-why-1" STR "SQ: element type Sol_Quad"
+"basic_w-alive" ABS 0    880
+"basic_lim-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu64-state" ABS 0      0      0      0      0      0
+"basic_lim-cpu64-lost" ABS 0      0      0      0      0
+"basic_lim-one-thread" ABS 0      0
+"basic_lim-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu64-any-state" ABS 0      0      0      0      0      0
+"basic_lim-cpu64-any-lost" ABS 0      0      0      0      0
+"basic_lim-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu32-state" ABS 0      0      0      0      0      0
+"basic_lim-cpu32-lost" ABS 0      0      0      0      3
+"basic_lim-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-cpu32-any-state" ABS 0      0      0      0      0      0
+"basic_lim-cpu32-any-lost" ABS 0      0      0      0      3
+"basic_lim-cdev64-twin" ABS 0      0      0
+"basic_lim-cdev32-twin" ABS 0      0      0
+"basic_lim-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"basic_lim-hook-state" ABS 0      0      0      0      0      0
+"basic_lim-hook-lost" ABS 0      0      0      0      0
+"basic_lim-by-bmad" ABS 0      1      1
+"basic_lim-csr-tables" ABS 0     28      0      0      0      0      0
+"basic_lim-why-1" STR "SQ: element type Sol_Quad"
+"basic_lim-alive" ABS 0    198
+"arc_err-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu64-state" ABS 0      0      0      0      0      0
+"arc_err-cpu64-lost" ABS 0      0      0      0      0
+"arc_err-one-thread" ABS 0      0
+"arc_err-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu64-any-state" ABS 0      0      0      0      0      0
+"arc_err-cpu64-any-lost" ABS 0      0      0      0      0
+"arc_err-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu32-state" ABS 0      0      0      0      0      0
+"arc_err-cpu32-lost" ABS 0      0      0      0      0
+"arc_err-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"arc_err-cpu32-any-state" ABS 0      0      0      0      0      0
+"arc_err-cpu32-any-lost" ABS 0      0      0      0      0
+"arc_err-cdev64-twin" ABS 0      0      0
+"arc_err-cdev32-twin" ABS 0      0      0
+"arc_err-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err-hook-state" ABS 0      0      0      0      0      0
+"arc_err-hook-lost" ABS 0      0      0      0      0
+"arc_err-by-bmad" ABS 0      0      0
+"arc_err-alive" ABS 0   1000
+"arc_err_rad-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu64-state" ABS 0      0      0      0      0      0
+"arc_err_rad-cpu64-lost" ABS 0      0      0      0      0
+"arc_err_rad-one-thread" ABS 0      0
+"arc_err_rad-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu64-any-state" ABS 0      0      0      0      0      0
+"arc_err_rad-cpu64-any-lost" ABS 0      0      0      0      0
+"arc_err_rad-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu32-state" ABS 0      0      0      0      0      0
+"arc_err_rad-cpu32-lost" ABS 0      0      0      0      0
+"arc_err_rad-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-cpu32-any-state" ABS 0      0      0      0      0      0
+"arc_err_rad-cpu32-any-lost" ABS 0      0      0      0      0
+"arc_err_rad-cdev64-twin" ABS 0      0      0
+"arc_err_rad-cdev32-twin" ABS 0      0      0
+"arc_err_rad-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"arc_err_rad-hook-state" ABS 0      0      0      0      0      0
+"arc_err_rad-hook-lost" ABS 0      0      0      0      0
+"arc_err_rad-by-bmad" ABS 0      0      0
+"arc_err_rad-alive" ABS 0   1000
+"linac-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu64-state" ABS 0      0      0      0      0      0
+"linac-cpu64-lost" ABS 0      0      0      0      0
+"linac-one-thread" ABS 0      0
+"linac-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu64-any-state" ABS 0      0      0      0      0      0
+"linac-cpu64-any-lost" ABS 0      0      0      0      0
+"linac-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu32-state" ABS 0      0      0      0      0      0
+"linac-cpu32-lost" ABS 0      0      0      0      0
+"linac-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac-cpu32-any-state" ABS 0      0      0      0      0      0
+"linac-cpu32-any-lost" ABS 0      0      0      0      0
+"linac-cdev64-twin" ABS 0      0      0
+"linac-cdev32-twin" ABS 0      0      0
+"linac-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac-hook-state" ABS 0      0      0      0      0      0
+"linac-hook-lost" ABS 0      0      0      0      0
+"linac-by-bmad" ABS 0      0      0
+"linac-alive" ABS 0   1000
+"und-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"und-cpu64-state" ABS 0      0      0      0      0      0
+"und-cpu64-lost" ABS 0      0      0      0      0
+"und-one-thread" ABS 0      0
+"und-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"und-cpu64-any-state" ABS 0      0      0      0      0      0
+"und-cpu64-any-lost" ABS 0      0      0      0      0
+"und-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"und-cpu32-state" ABS 0      0      0      0      0      0
+"und-cpu32-lost" ABS 0      0      0      0      0
+"und-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"und-cpu32-any-state" ABS 0      0      0      0      0      0
+"und-cpu32-any-lost" ABS 0      0      0      0      0
+"und-cdev64-twin" ABS 0      0      0
+"und-cdev32-twin" ABS 0      0      0
+"und-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"und-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"und-hook-state" ABS 0      0      0      0      0      0
+"und-hook-lost" ABS 0      0      0      0      0
+"und-by-bmad" ABS 0      0      0
+"und-alive" ABS 0   1000
+"super-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"super-cpu64-state" ABS 0      0      0      0      0      0
+"super-cpu64-lost" ABS 0      0      0      0      0
+"super-one-thread" ABS 0      0
+"super-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"super-cpu64-any-state" ABS 0      0      0      0      0      0
+"super-cpu64-any-lost" ABS 0      0      0      0      0
+"super-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"super-cpu32-state" ABS 0      0      0      0      0      0
+"super-cpu32-lost" ABS 0      0      0      0      0
+"super-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"super-cpu32-any-state" ABS 0      0      0      0      0      0
+"super-cpu32-any-lost" ABS 0      0      0      0      0
+"super-cdev64-twin" ABS 0      0      0
+"super-cdev32-twin" ABS 0      0      0
+"super-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"super-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"super-hook-state" ABS 0      0      0      0      0      0
+"super-hook-lost" ABS 0      0      0      0      0
+"super-by-bmad" ABS 0      0      0
+"super-alive" ABS 0    383
+"zoo-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu64-state" ABS 0      0      0      0      0      0
+"zoo-cpu64-lost" ABS 0      0      0      0      0
+"zoo-one-thread" ABS 0      0
+"zoo-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu64-any-state" ABS 0      0      0      0      0      0
+"zoo-cpu64-any-lost" ABS 0      0      0      0      0
+"zoo-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu32-state" ABS 0      0      0      0      0      0
+"zoo-cpu32-lost" ABS 0      0      0      0      0
+"zoo-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"zoo-cpu32-any-state" ABS 0      0      0      0      0      0
+"zoo-cpu32-any-lost" ABS 0      0      0      0      0
+"zoo-cdev64-twin" ABS 0      0      0
+"zoo-cdev32-twin" ABS 0      0      0
+"zoo-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"zoo-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"zoo-hook-state" ABS 0      0      0      0      0      0
+"zoo-hook-lost" ABS 0      0      0      0      0
+"zoo-by-bmad" ABS 0      0      0
+"zoo-alive" ABS 0   1000
+"refuse-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu64-state" ABS 0      0      0      0      0      0
+"refuse-cpu64-lost" ABS 0      0      0      0      0
+"refuse-one-thread" ABS 0      0
+"refuse-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu64-any-state" ABS 0      0      0      0      0      0
+"refuse-cpu64-any-lost" ABS 0      0      0      0      0
+"refuse-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu32-state" ABS 0      0      0      0      0      0
+"refuse-cpu32-lost" ABS 0      0      0      0      0
+"refuse-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"refuse-cpu32-any-state" ABS 0      0      0      0      0      0
+"refuse-cpu32-any-lost" ABS 0      0      0      0      0
+"refuse-cdev64-twin" ABS 0      0      0
+"refuse-cdev32-twin" ABS 0      0      0
+"refuse-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"refuse-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"refuse-hook-state" ABS 0      0      0      0      0      0
+"refuse-hook-lost" ABS 0      0      0      0      0
+"refuse-by-bmad" ABS 0      2      2
+"refuse-csr-tables" ABS 0     98      0      0      0      0      0
+"refuse-why-1" STR "SQ: element type Sol_Quad"
+"refuse-why-2" STR "QS: tracking_method is Symp_Lie_PTC"
+"refuse-alive" ABS 0   1000
+"rare-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu64-state" ABS 0      0      0      0      0      0
+"rare-cpu64-lost" ABS 0      0      0      0      0
+"rare-one-thread" ABS 0      0
+"rare-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu64-any-state" ABS 0      0      0      0      0      0
+"rare-cpu64-any-lost" ABS 0      0      0      0      0
+"rare-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu32-state" ABS 0      0      0      0      0      0
+"rare-cpu32-lost" ABS 0      0      0      0      0
+"rare-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rare-cpu32-any-state" ABS 0      0      0      0      0      0
+"rare-cpu32-any-lost" ABS 0      0      0      0      0
+"rare-cdev64-twin" ABS 0      0      0
+"rare-cdev32-twin" ABS 0      0      0
+"rare-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rare-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rare-hook-state" ABS 0      0      0      0      0      0
+"rare-hook-lost" ABS 0      0      0      0      0
+"rare-by-bmad" ABS 0      1      1
+"rare-why-1" STR "CC3: crab cavity with voltage, multipoles or kicks"
+"rare-alive" ABS 0   1000
+"bends-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu64-state" ABS 0      0      0      0      0      0
+"bends-cpu64-lost" ABS 0      0      0      0      0
+"bends-one-thread" ABS 0      0
+"bends-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu64-any-state" ABS 0      0      0      0      0      0
+"bends-cpu64-any-lost" ABS 0      0      0      0      0
+"bends-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu32-state" ABS 0      0      0      0      0      0
+"bends-cpu32-lost" ABS 0      0      0      0      0
+"bends-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"bends-cpu32-any-state" ABS 0      0      0      0      0      0
+"bends-cpu32-any-lost" ABS 0      0      0      0      0
+"bends-cdev64-twin" ABS 0      0      0
+"bends-cdev32-twin" ABS 0      0      0
+"bends-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bends-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bends-hook-state" ABS 0      0      0      0      0      0
+"bends-hook-lost" ABS 0      0      0      0      0
+"bends-by-bmad" ABS 0      0      0
+"bends-alive" ABS 0   1000
+"bend_full-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu64-state" ABS 0      0      0      0      0      0
+"bend_full-cpu64-lost" ABS 0      0      0      0      0
+"bend_full-one-thread" ABS 0      0
+"bend_full-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu64-any-state" ABS 0      0      0      0      0      0
+"bend_full-cpu64-any-lost" ABS 0      0      0      0      0
+"bend_full-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu32-state" ABS 0      0      0      0      0      0
+"bend_full-cpu32-lost" ABS 0      0      0      0      0
+"bend_full-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"bend_full-cpu32-any-state" ABS 0      0      0      0      0      0
+"bend_full-cpu32-any-lost" ABS 0      0      0      0      0
+"bend_full-cdev64-twin" ABS 0      0      0
+"bend_full-cdev32-twin" ABS 0      0      0
+"bend_full-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"bend_full-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"bend_full-hook-state" ABS 0      0      0      0      0      0
+"bend_full-hook-lost" ABS 0      0      0      0      0
+"bend_full-by-bmad" ABS 0      0      0
+"bend_full-alive" ABS 0   1000
+"thin-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu64-state" ABS 0      0      0      0      0      0
+"thin-cpu64-lost" ABS 0      0      0      0      0
+"thin-one-thread" ABS 0      0
+"thin-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu64-any-state" ABS 0      0      0      0      0      0
+"thin-cpu64-any-lost" ABS 0      0      0      0      0
+"thin-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu32-state" ABS 0      0      0      0      0      0
+"thin-cpu32-lost" ABS 0      0      0      0      0
+"thin-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"thin-cpu32-any-state" ABS 0      0      0      0      0      0
+"thin-cpu32-any-lost" ABS 0      0      0      0      0
+"thin-cdev64-twin" ABS 0      0      0
+"thin-cdev32-twin" ABS 0      0      0
+"thin-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin-hook-state" ABS 0      0      0      0      0      0
+"thin-hook-lost" ABS 0      0      0      0      0
+"thin-by-bmad" ABS 0      0      0
+"thin-alive" ABS 0   1000
+"thin_rad-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu64-state" ABS 0      0      0      0      0      0
+"thin_rad-cpu64-lost" ABS 0      0      0      0      0
+"thin_rad-one-thread" ABS 0      0
+"thin_rad-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu64-any-state" ABS 0      0      0      0      0      0
+"thin_rad-cpu64-any-lost" ABS 0      0      0      0      0
+"thin_rad-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu32-state" ABS 0      0      0      0      0      0
+"thin_rad-cpu32-lost" ABS 0      0      0      0      0
+"thin_rad-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-cpu32-any-state" ABS 0      0      0      0      0      0
+"thin_rad-cpu32-any-lost" ABS 0      0      0      0      0
+"thin_rad-cdev64-twin" ABS 0      0      0
+"thin_rad-cdev32-twin" ABS 0      0      0
+"thin_rad-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"thin_rad-hook-state" ABS 0      0      0      0      0      0
+"thin_rad-hook-lost" ABS 0      0      0      0      0
+"thin_rad-by-bmad" ABS 0      0      0
+"thin_rad-alive" ABS 0   1000
+"k0l-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu64-state" ABS 0      0      0      0      0      0
+"k0l-cpu64-lost" ABS 0      0      0      0      0
+"k0l-one-thread" ABS 0      0
+"k0l-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu64-any-state" ABS 0      0      0      0      0      0
+"k0l-cpu64-any-lost" ABS 0      0      0      0      0
+"k0l-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu32-state" ABS 0      0      0      0      0      0
+"k0l-cpu32-lost" ABS 0      0      0      0      0
+"k0l-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"k0l-cpu32-any-state" ABS 0      0      0      0      0      0
+"k0l-cpu32-any-lost" ABS 0      0      0      0      0
+"k0l-cdev64-twin" ABS 0      0      0
+"k0l-cdev32-twin" ABS 0      0      0
+"k0l-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"k0l-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"k0l-hook-state" ABS 0      0      0      0      0      0
+"k0l-hook-lost" ABS 0      0      0      0      0
+"k0l-by-bmad" ABS 0      0      0
+"k0l-alive" ABS 0   1000
+"large-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"large-cpu64-state" ABS 0      0      0      0      0      0
+"large-cpu64-lost" ABS 0      0      0      0      0
+"large-one-thread" ABS 0      0
+"large-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"large-cpu64-any-state" ABS 0      0      0      0      0      0
+"large-cpu64-any-lost" ABS 0      0      0      0      0
+"large-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"large-cpu32-state" ABS 0      0      0      0      0      0
+"large-cpu32-lost" ABS 0      0      0      0      0
+"large-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"large-cpu32-any-state" ABS 0      0      0      0      0      0
+"large-cpu32-any-lost" ABS 0      0      0      0      0
+"large-cdev64-twin" ABS 0      0      0
+"large-cdev32-twin" ABS 0      0      0
+"large-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"large-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"large-hook-state" ABS 0      0      0      0      0      0
+"large-hook-lost" ABS 0      0      0      0      0
+"large-by-bmad" ABS 0      0      0
+"large-alive" ABS 0    321
+"rk-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu64-state" ABS 0      0      0      0      0      0
+"rk-cpu64-lost" ABS 0      0      0      0      0
+"rk-one-thread" ABS 0      0
+"rk-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk-cpu64-any-lost" ABS 0      0      0      0      0
+"rk-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu32-state" ABS 0      0      0      0      0      0
+"rk-cpu32-lost" ABS 0      0      0      0      0
+"rk-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk-cpu32-any-lost" ABS 0      0      0      0      0
+"rk-cdev64-twin" ABS 0      0      0
+"rk-cdev32-twin" ABS 0      0      0
+"rk-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk-hook-state" ABS 0      0      0      0      0      0
+"rk-hook-lost" ABS 0      0      0      0      0
+"rk-by-bmad" ABS 0      0      0
+"rk-alive" ABS 0   1000
+"rk_rad-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu64-state" ABS 0      0      0      0      0      0
+"rk_rad-cpu64-lost" ABS 0      0      0      0      0
+"rk_rad-one-thread" ABS 0      0
+"rk_rad-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_rad-cpu64-any-lost" ABS 0      0      0      0      0
+"rk_rad-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu32-state" ABS 0      0      0      0      0      0
+"rk_rad-cpu32-lost" ABS 0      0      0      0      0
+"rk_rad-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_rad-cpu32-any-lost" ABS 0      0      0      0      0
+"rk_rad-cdev64-twin" ABS 0      0      0
+"rk_rad-cdev32-twin" ABS 0      0      0
+"rk_rad-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_rad-hook-state" ABS 0      0      0      0      0      0
+"rk_rad-hook-lost" ABS 0      0      0      0      0
+"rk_rad-by-bmad" ABS 0      0      0
+"rk_rad-alive" ABS 0   1000
+"rk_loss-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu64-state" ABS 0      0      0      0      0      0
+"rk_loss-cpu64-lost" ABS 0      8      0      0      0
+"rk_loss-one-thread" ABS 0      0
+"rk_loss-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_loss-cpu64-any-lost" ABS 0      8      0      0      0
+"rk_loss-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu32-state" ABS 0      0      0      0      0      0
+"rk_loss-cpu32-lost" ABS 0     10      0      2      1
+"rk_loss-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_loss-cpu32-any-lost" ABS 0     10      0      2      1
+"rk_loss-cdev64-twin" ABS 0      0      0
+"rk_loss-cdev32-twin" ABS 0      0      0
+"rk_loss-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_loss-hook-state" ABS 0      0      0      0      0      0
+"rk_loss-hook-lost" ABS 0      8      0      0      0
+"rk_loss-by-bmad" ABS 0      0      0
+"rk_loss-alive" ABS 0      8
+"rk0-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu64-state" ABS 0      0      0      0      0      0
+"rk0-cpu64-lost" ABS 0      0      0      0      0
+"rk0-one-thread" ABS 0      0
+"rk0-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk0-cpu64-any-lost" ABS 0      0      0      0      0
+"rk0-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu32-state" ABS 0      0      0      0      0      0
+"rk0-cpu32-lost" ABS 0      0      0      0      0
+"rk0-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk0-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk0-cpu32-any-lost" ABS 0      0      0      0      0
+"rk0-cdev64-twin" ABS 0      0      0
+"rk0-cdev32-twin" ABS 0      0      0
+"rk0-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk0-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk0-hook-state" ABS 0      0      0      0      0      0
+"rk0-hook-lost" ABS 0      0      0      0      0
+"rk0-by-bmad" ABS 0      0      0
+"rk0-alive" ABS 0   1000
+"rk_cav-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu64-state" ABS 0      0      0      0      0      0
+"rk_cav-cpu64-lost" ABS 0      0      0      0      0
+"rk_cav-one-thread" ABS 0      0
+"rk_cav-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_cav-cpu64-any-lost" ABS 0      0      0      0      0
+"rk_cav-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu32-state" ABS 0      0      0      0      0      0
+"rk_cav-cpu32-lost" ABS 0      0      0      0      0
+"rk_cav-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_cav-cpu32-any-lost" ABS 0      0      0      0      0
+"rk_cav-cdev64-twin" ABS 0      0      0
+"rk_cav-cdev32-twin" ABS 0      0      0
+"rk_cav-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_cav-hook-state" ABS 0      0      0      0      0      0
+"rk_cav-hook-lost" ABS 0      0      0      0      0
+"rk_cav-by-bmad" ABS 0      0      0
+"rk_cav-alive" ABS 0    400
+"gg-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu64-state" ABS 0      0      0      0      0      0
+"gg-cpu64-lost" ABS 0      0      0      0      0
+"gg-one-thread" ABS 0      0
+"gg-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu64-any-state" ABS 0      0      0      0      0      0
+"gg-cpu64-any-lost" ABS 0      0      0      0      0
+"gg-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu32-state" ABS 0      0      0      0      0      0
+"gg-cpu32-lost" ABS 0      0      0      0      0
+"gg-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg-cpu32-any-state" ABS 0      0      0      0      0      0
+"gg-cpu32-any-lost" ABS 0      0      0      0      0
+"gg-cdev64-twin" ABS 0      0      0
+"gg-cdev32-twin" ABS 0      0      0
+"gg-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg-hook-state" ABS 0      0      0      0      0      0
+"gg-hook-lost" ABS 0      0      0      0      0
+"gg-by-bmad" ABS 0      0      0
+"gg-alive" ABS 0     50
+"gg_rough-cpu64-vec" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu64-t" ABS 1.0E-04   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu64-state" ABS 0      0      0      0      0      0
+"gg_rough-cpu64-lost" ABS 0      0      0      0      0
+"gg_rough-one-thread" ABS 0      0
+"gg_rough-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu64-any-vec" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu64-any-t" ABS 1.0E-04   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu64-any-state" ABS 0      0      0      0      0      0
+"gg_rough-cpu64-any-lost" ABS 0      0      0      0      0
+"gg_rough-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu32-state" ABS 0      0      0      0      0      0
+"gg_rough-cpu32-lost" ABS 0      0      0      0      0
+"gg_rough-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-cpu32-any-state" ABS 0      0      0      0      0      0
+"gg_rough-cpu32-any-lost" ABS 0      0      0      0      0
+"gg_rough-cdev64-twin" ABS 0      0      0
+"gg_rough-cdev32-twin" ABS 0      0      0
+"gg_rough-hook-vec" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-hook-t" ABS 1.0E-04   0.00E+00   0.00E+00   0.00E+00
+"gg_rough-hook-state" ABS 0      0      0      0      0      0
+"gg_rough-hook-lost" ABS 0      0      0      0      0
+"gg_rough-by-bmad" ABS 0      0      0
+"gg_rough-alive" ABS 0     50
+"gg_el-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu64-state" ABS 0      0      0      0      0      0
+"gg_el-cpu64-lost" ABS 0      0      0      0      0
+"gg_el-one-thread" ABS 0      0
+"gg_el-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu64-any-state" ABS 0      0      0      0      0      0
+"gg_el-cpu64-any-lost" ABS 0      0      0      0      0
+"gg_el-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu32-state" ABS 0      0      0      0      0      0
+"gg_el-cpu32-lost" ABS 0      0      0      0      0
+"gg_el-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"gg_el-cpu32-any-state" ABS 0      0      0      0      0      0
+"gg_el-cpu32-any-lost" ABS 0      0      0      0      0
+"gg_el-cdev64-twin" ABS 0      0      0
+"gg_el-cdev32-twin" ABS 0      0      0
+"gg_el-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"gg_el-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"gg_el-hook-state" ABS 0      0      0      0      0      0
+"gg_el-hook-lost" ABS 0      0      0      0      0
+"gg_el-by-bmad" ABS 0      0      0
+"gg_el-alive" ABS 0     50
+"linac_abs-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu64-state" ABS 0      0      0      0      0      0
+"linac_abs-cpu64-lost" ABS 0      0      0      0      0
+"linac_abs-one-thread" ABS 0      0
+"linac_abs-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu64-any-state" ABS 0      0      0      0      0      0
+"linac_abs-cpu64-any-lost" ABS 0      0      0      0      0
+"linac_abs-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu32-state" ABS 0      0      0      0      0      0
+"linac_abs-cpu32-lost" ABS 0      0      0      0      0
+"linac_abs-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-cpu32-any-state" ABS 0      0      0      0      0      0
+"linac_abs-cpu32-any-lost" ABS 0      0      0      0      0
+"linac_abs-cdev64-twin" ABS 0      0      0
+"linac_abs-cdev32-twin" ABS 0      0      0
+"linac_abs-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_abs-hook-state" ABS 0      0      0      0      0      0
+"linac_abs-hook-lost" ABS 0      0      0      0      0
+"linac_abs-by-bmad" ABS 0      0      0
+"linac_abs-alive" ABS 0   1000
+"abs_zoff-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu64-state" ABS 0      0      0      0      0      0
+"abs_zoff-cpu64-lost" ABS 0      0      0      0      0
+"abs_zoff-one-thread" ABS 0      0
+"abs_zoff-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu64-any-state" ABS 0      0      0      0      0      0
+"abs_zoff-cpu64-any-lost" ABS 0      0      0      0      0
+"abs_zoff-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu32-state" ABS 0      0      0      0      0      0
+"abs_zoff-cpu32-lost" ABS 0      0      0      0      0
+"abs_zoff-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-cpu32-any-state" ABS 0      0      0      0      0      0
+"abs_zoff-cpu32-any-lost" ABS 0      0      0      0      0
+"abs_zoff-cdev64-twin" ABS 0      0      0
+"abs_zoff-cdev32-twin" ABS 0      0      0
+"abs_zoff-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_zoff-hook-state" ABS 0      0      0      0      0      0
+"abs_zoff-hook-lost" ABS 0      0      0      0      0
+"abs_zoff-by-bmad" ABS 0      0      0
+"abs_zoff-alive" ABS 0   1000
+"abs_toff-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu64-state" ABS 0      0      0      0      0      0
+"abs_toff-cpu64-lost" ABS 0      0      0      0      0
+"abs_toff-one-thread" ABS 0      0
+"abs_toff-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu64-any-state" ABS 0      0      0      0      0      0
+"abs_toff-cpu64-any-lost" ABS 0      0      0      0      0
+"abs_toff-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu32-state" ABS 0      0      0      0      0      0
+"abs_toff-cpu32-lost" ABS 0      0      0      0      0
+"abs_toff-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-cpu32-any-state" ABS 0      0      0      0      0      0
+"abs_toff-cpu32-any-lost" ABS 0      0      0      0      0
+"abs_toff-cdev64-twin" ABS 0      0      0
+"abs_toff-cdev32-twin" ABS 0      0      0
+"abs_toff-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"abs_toff-hook-state" ABS 0      0      0      0      0      0
+"abs_toff-hook-lost" ABS 0      0      0      0      0
+"abs_toff-by-bmad" ABS 0      0      0
+"abs_toff-alive" ABS 0   1000
+"rk_abs-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu64-state" ABS 0      0      0      0      0      0
+"rk_abs-cpu64-lost" ABS 0      3      0      0      3
+"rk_abs-one-thread" ABS 0      0
+"rk_abs-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_abs-cpu64-any-lost" ABS 0      3      0      0      3
+"rk_abs-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu32-state" ABS 0      0      0      0      0      0
+"rk_abs-cpu32-lost" ABS 0      3      0      0      0
+"rk_abs-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_abs-cpu32-any-lost" ABS 0      3      0      0      0
+"rk_abs-cdev64-twin" ABS 0      0      0
+"rk_abs-cdev32-twin" ABS 0      0      0
+"rk_abs-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs-hook-state" ABS 0      0      0      0      0      0
+"rk_abs-hook-lost" ABS 0      3      0      0      3
+"rk_abs-by-bmad" ABS 0      0      0
+"rk_abs-alive" ABS 0    192
+"rk_abs_zoff-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu64-state" ABS 0      0      0      0      0      0
+"rk_abs_zoff-cpu64-lost" ABS 0      3      0      0      3
+"rk_abs_zoff-one-thread" ABS 0      0
+"rk_abs_zoff-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_abs_zoff-cpu64-any-lost" ABS 0      3      0      0      3
+"rk_abs_zoff-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu32-state" ABS 0      0      0      0      0      0
+"rk_abs_zoff-cpu32-lost" ABS 0      3      0      0      0
+"rk_abs_zoff-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_abs_zoff-cpu32-any-lost" ABS 0      3      0      0      0
+"rk_abs_zoff-cdev64-twin" ABS 0      0      0
+"rk_abs_zoff-cdev32-twin" ABS 0      0      0
+"rk_abs_zoff-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_zoff-hook-state" ABS 0      0      0      0      0      0
+"rk_abs_zoff-hook-lost" ABS 0      3      0      0      3
+"rk_abs_zoff-by-bmad" ABS 0      0      0
+"rk_abs_zoff-alive" ABS 0    192
+"rk_abs_ad-cpu64-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu64-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu64-state" ABS 0      0      0      0      0      0
+"rk_abs_ad-one-thread" ABS 0      0
+"rk_abs_ad-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu64-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu64-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_abs_ad-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu32-state" ABS 0      0      0      0      0      0
+"rk_abs_ad-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_abs_ad-cdev64-twin" ABS 0      0      0
+"rk_abs_ad-cdev32-twin" ABS 0      0      0
+"rk_abs_ad-hook-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-hook-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_abs_ad-hook-state" ABS 0      0      0      0      0      0
+"rk_abs_ad-by-bmad" ABS 0      0      0
+"rk_abs_ad-alive" ABS 0    192
+"chicane-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu64-state" ABS 0      0      0      0      0      0
+"chicane-cpu64-lost" ABS 0      0      0      0      0
+"chicane-one-thread" ABS 0      0
+"chicane-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu64-any-state" ABS 0      0      0      0      0      0
+"chicane-cpu64-any-lost" ABS 0      0      0      0      0
+"chicane-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu32-state" ABS 0      0      0      0      0      0
+"chicane-cpu32-lost" ABS 0      0      0      0      0
+"chicane-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane-cpu32-any-state" ABS 0      0      0      0      0      0
+"chicane-cpu32-any-lost" ABS 0      0      0      0      0
+"chicane-cdev64-twin" ABS 0      0      0
+"chicane-cdev32-twin" ABS 0      0      0
+"chicane-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane-hook-state" ABS 0      0      0      0      0      0
+"chicane-hook-lost" ABS 0      0      0      0      0
+"chicane-by-bmad" ABS 0      0      0
+"chicane-csr-tables" ABS 0    318      0      0      0      0      0
+"chicane-alive" ABS 0   1000
+"chicane_w-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu64-state" ABS 0      0      0      0      0      0
+"chicane_w-cpu64-lost" ABS 0      0      0      0      0
+"chicane_w-one-thread" ABS 0      0
+"chicane_w-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu64-any-state" ABS 0      0      0      0      0      0
+"chicane_w-cpu64-any-lost" ABS 0      0      0      0      0
+"chicane_w-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu32-state" ABS 0      0      0      0      0      0
+"chicane_w-cpu32-lost" ABS 0      0      0      0      0
+"chicane_w-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-cpu32-any-state" ABS 0      0      0      0      0      0
+"chicane_w-cpu32-any-lost" ABS 0      0      0      0      0
+"chicane_w-cdev64-twin" ABS 0      0      0
+"chicane_w-cdev32-twin" ABS 0      0      0
+"chicane_w-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_w-hook-state" ABS 0      0      0      0      0      0
+"chicane_w-hook-lost" ABS 0      0      0      0      0
+"chicane_w-by-bmad" ABS 0      0      0
+"chicane_w-csr-tables" ABS 0    318      0      0      0      0      0
+"chicane_w-alive" ABS 0   1000
+"chicane_bins-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu64-state" ABS 0      0      0      0      0      0
+"chicane_bins-cpu64-lost" ABS 0      0      0      0      0
+"chicane_bins-one-thread" ABS 0      0
+"chicane_bins-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu64-any-state" ABS 0      0      0      0      0      0
+"chicane_bins-cpu64-any-lost" ABS 0      0      0      0      0
+"chicane_bins-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu32-state" ABS 0      0      0      0      0      0
+"chicane_bins-cpu32-lost" ABS 0      0      0      0      0
+"chicane_bins-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-cpu32-any-state" ABS 0      0      0      0      0      0
+"chicane_bins-cpu32-any-lost" ABS 0      0      0      0      0
+"chicane_bins-cdev64-twin" ABS 0      0      0
+"chicane_bins-cdev32-twin" ABS 0      0      0
+"chicane_bins-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_bins-hook-state" ABS 0      0      0      0      0      0
+"chicane_bins-hook-lost" ABS 0      0      0      0      0
+"chicane_bins-by-bmad" ABS 0      0      0
+"chicane_bins-csr-tables" ABS 0     74      0      0      0      0      0
+"chicane_bins-alive" ABS 0   2000
+"chicane_sh-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu64-state" ABS 0      0      0      0      0      0
+"chicane_sh-cpu64-lost" ABS 0      0      0      0      0
+"chicane_sh-one-thread" ABS 0      0
+"chicane_sh-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu64-any-state" ABS 0      0      0      0      0      0
+"chicane_sh-cpu64-any-lost" ABS 0      0      0      0      0
+"chicane_sh-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu32-state" ABS 0      0      0      0      0      0
+"chicane_sh-cpu32-lost" ABS 0      0      0      0      0
+"chicane_sh-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-cpu32-any-state" ABS 0      0      0      0      0      0
+"chicane_sh-cpu32-any-lost" ABS 0      0      0      0      0
+"chicane_sh-cdev64-twin" ABS 0      0      0
+"chicane_sh-cdev32-twin" ABS 0      0      0
+"chicane_sh-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_sh-hook-state" ABS 0      0      0      0      0      0
+"chicane_sh-hook-lost" ABS 0      0      0      0      0
+"chicane_sh-by-bmad" ABS 0      0      0
+"chicane_sh-csr-tables" ABS 0    318      0      0      0      0      0
+"chicane_sh-alive" ABS 0   1000
+"chicane_rk-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu64-state" ABS 0      0      0      0      0      0
+"chicane_rk-cpu64-lost" ABS 0      0      0      0      0
+"chicane_rk-one-thread" ABS 0      0
+"chicane_rk-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu64-any-state" ABS 0      0      0      0      0      0
+"chicane_rk-cpu64-any-lost" ABS 0      0      0      0      0
+"chicane_rk-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu32-state" ABS 0      0      0      0      0      0
+"chicane_rk-cpu32-lost" ABS 0      0      0      0      0
+"chicane_rk-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-cpu32-any-state" ABS 0      0      0      0      0      0
+"chicane_rk-cpu32-any-lost" ABS 0      0      0      0      0
+"chicane_rk-cdev64-twin" ABS 0      0      0
+"chicane_rk-cdev32-twin" ABS 0      0      0
+"chicane_rk-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"chicane_rk-hook-state" ABS 0      0      0      0      0      0
+"chicane_rk-hook-lost" ABS 0      0      0      0      0
+"chicane_rk-by-bmad" ABS 0      0      0
+"chicane_rk-csr-tables" ABS 0    349      0      0      0      0      0
+"chicane_rk-alive" ABS 0    200
+"csr_sup-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu64-state" ABS 0      0      0      0      0      0
+"csr_sup-cpu64-lost" ABS 0      0      0      0      0
+"csr_sup-one-thread" ABS 0      0
+"csr_sup-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_sup-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_sup-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu32-state" ABS 0      0      0      0      0      0
+"csr_sup-cpu32-lost" ABS 0      0      0      0      0
+"csr_sup-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_sup-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_sup-cdev64-twin" ABS 0      0      0
+"csr_sup-cdev32-twin" ABS 0      0      0
+"csr_sup-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_sup-hook-state" ABS 0      0      0      0      0      0
+"csr_sup-hook-lost" ABS 0      0      0      0      0
+"csr_sup-by-bmad" ABS 0      0      0
+"csr_sup-csr-tables" ABS 0    178      0      0      0      0      0
+"csr_sup-alive" ABS 0    200
+"csr_patch-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu64-state" ABS 0      0      0      0      0      0
+"csr_patch-cpu64-lost" ABS 0      0      0      0      0
+"csr_patch-one-thread" ABS 0      0
+"csr_patch-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_patch-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_patch-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu32-state" ABS 0      0      0      0      0      0
+"csr_patch-cpu32-lost" ABS 0      0      0      0      0
+"csr_patch-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_patch-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_patch-cdev64-twin" ABS 0      0      0
+"csr_patch-cdev32-twin" ABS 0      0      0
+"csr_patch-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_patch-hook-state" ABS 0      0      0      0      0      0
+"csr_patch-hook-lost" ABS 0      0      0      0      0
+"csr_patch-by-bmad" ABS 0      0      0
+"csr_patch-csr-tables" ABS 0    331      0      0      0      0      0
+"csr_patch-alive" ABS 0   1000
+"csr_3d-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu64-state" ABS 0      0      0      0      0      0
+"csr_3d-cpu64-lost" ABS 0      0      0      0      0
+"csr_3d-one-thread" ABS 0      0
+"csr_3d-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_3d-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_3d-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu32-state" ABS 0      0      0      0      0      0
+"csr_3d-cpu32-lost" ABS 0      0      0      0      0
+"csr_3d-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_3d-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_3d-cdev64-twin" ABS 0      0      0
+"csr_3d-cdev32-twin" ABS 0      0      0
+"csr_3d-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d-hook-state" ABS 0      0      0      0      0      0
+"csr_3d-hook-lost" ABS 0      0      0      0      0
+"csr_3d-by-bmad" ABS 0      2      2
+"csr_3d-csr-tables" ABS 0    204      0      0      0      0      0
+"csr_3d-why-1" STR "G1: element type GKicker"
+"csr_3d-why-2" STR "M1: element type Match"
+"csr_3d-alive" ABS 0   1000
+"csr_3d_sh-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu64-state" ABS 0      0      0      0      0      0
+"csr_3d_sh-cpu64-lost" ABS 0      0      0      0      0
+"csr_3d_sh-one-thread" ABS 0      0
+"csr_3d_sh-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_3d_sh-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_3d_sh-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu32-state" ABS 0      0      0      0      0      0
+"csr_3d_sh-cpu32-lost" ABS 0      0      0      0      0
+"csr_3d_sh-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_3d_sh-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_3d_sh-cdev64-twin" ABS 0      0      0
+"csr_3d_sh-cdev32-twin" ABS 0      0      0
+"csr_3d_sh-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_3d_sh-hook-state" ABS 0      0      0      0      0      0
+"csr_3d_sh-hook-lost" ABS 0      0      0      0      0
+"csr_3d_sh-by-bmad" ABS 0      2      2
+"csr_3d_sh-csr-tables" ABS 0    204      0      0      0      0      0
+"csr_3d_sh-why-1" STR "G1: element type GKicker"
+"csr_3d_sh-why-2" STR "M1: element type Match"
+"csr_3d_sh-alive" ABS 0    200
+"csr_fall-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu64-state" ABS 0      0      0      0      0      0
+"csr_fall-cpu64-lost" ABS 0      0      0      0      0
+"csr_fall-one-thread" ABS 0      0
+"csr_fall-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_fall-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_fall-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu32-state" ABS 0      0      0      0      0      0
+"csr_fall-cpu32-lost" ABS 0      0      0      0      0
+"csr_fall-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_fall-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_fall-cdev64-twin" ABS 0      0      0
+"csr_fall-cdev32-twin" ABS 0      0      0
+"csr_fall-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_fall-hook-state" ABS 0      0      0      0      0      0
+"csr_fall-hook-lost" ABS 0      0      0      0      0
+"csr_fall-by-bmad" ABS 0      1      1
+"csr_fall-csr-tables" ABS 0    180    148      0      0      0      0
+"csr_fall-why-1" STR "MT: element type Match"
+"csr_fall-alive" ABS 0   1000
+"sc-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu64-state" ABS 0      0      0      0      0      0
+"sc-cpu64-lost" ABS 0      0      0      0      0
+"sc-one-thread" ABS 0      0
+"sc-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu64-any-state" ABS 0      0      0      0      0      0
+"sc-cpu64-any-lost" ABS 0      0      0      0      0
+"sc-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu32-state" ABS 0      0      0      0      0      0
+"sc-cpu32-lost" ABS 0      0      0      0      0
+"sc-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc-cpu32-any-state" ABS 0      0      0      0      0      0
+"sc-cpu32-any-lost" ABS 0      0      0      0      0
+"sc-cdev64-twin" ABS 0      0      0
+"sc-cdev32-twin" ABS 0      0      0
+"sc-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc-hook-state" ABS 0      0      0      0      0      0
+"sc-hook-lost" ABS 0      0      0      0      0
+"sc-by-bmad" ABS 0      0      0
+"sc-alive" ABS 0    200
+"sc_w-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu64-state" ABS 0      0      0      0      0      0
+"sc_w-cpu64-lost" ABS 0      0      0      0      0
+"sc_w-one-thread" ABS 0      0
+"sc_w-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu64-any-state" ABS 0      0      0      0      0      0
+"sc_w-cpu64-any-lost" ABS 0      0      0      0      0
+"sc_w-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu32-state" ABS 0      0      0      0      0      0
+"sc_w-cpu32-lost" ABS 0      0      0      0      0
+"sc_w-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc_w-cpu32-any-state" ABS 0      0      0      0      0      0
+"sc_w-cpu32-any-lost" ABS 0      0      0      0      0
+"sc_w-cdev64-twin" ABS 0      0      0
+"sc_w-cdev32-twin" ABS 0      0      0
+"sc_w-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_w-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_w-hook-state" ABS 0      0      0      0      0      0
+"sc_w-hook-lost" ABS 0      0      0      0      0
+"sc_w-by-bmad" ABS 0      0      0
+"sc_w-alive" ABS 0    200
+"linac_wake-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu64-state" ABS 0      0      0      0      0      0
+"linac_wake-cpu64-lost" ABS 0      0      0      0      0
+"linac_wake-one-thread" ABS 0      0
+"linac_wake-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu64-any-state" ABS 0      0      0      0      0      0
+"linac_wake-cpu64-any-lost" ABS 0      0      0      0      0
+"linac_wake-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu32-state" ABS 0      0      0      0      0      0
+"linac_wake-cpu32-lost" ABS 0      0      0      0      0
+"linac_wake-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-cpu32-any-state" ABS 0      0      0      0      0      0
+"linac_wake-cpu32-any-lost" ABS 0      0      0      0      0
+"linac_wake-cdev64-twin" ABS 0      0      0
+"linac_wake-cdev32-twin" ABS 0      0      0
+"linac_wake-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake-hook-state" ABS 0      0      0      0      0      0
+"linac_wake-hook-lost" ABS 0      0      0      0      0
+"linac_wake-by-bmad" ABS 0      0      0
+"linac_wake-alive" ABS 0   1000
+"linac_wake_w-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu64-state" ABS 0      0      0      0      0      0
+"linac_wake_w-cpu64-lost" ABS 0      0      0      0      0
+"linac_wake_w-one-thread" ABS 0      0
+"linac_wake_w-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu64-any-state" ABS 0      0      0      0      0      0
+"linac_wake_w-cpu64-any-lost" ABS 0      0      0      0      0
+"linac_wake_w-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu32-state" ABS 0      0      0      0      0      0
+"linac_wake_w-cpu32-lost" ABS 0      0      0      0      0
+"linac_wake_w-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-cpu32-any-state" ABS 0      0      0      0      0      0
+"linac_wake_w-cpu32-any-lost" ABS 0      0      0      0      0
+"linac_wake_w-cdev64-twin" ABS 0      0      0
+"linac_wake_w-cdev32-twin" ABS 0      0      0
+"linac_wake_w-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"linac_wake_w-hook-state" ABS 0      0      0      0      0      0
+"linac_wake_w-hook-lost" ABS 0      0      0      0      0
+"linac_wake_w-by-bmad" ABS 0      0      0
+"linac_wake_w-alive" ABS 0   1000
+"linac_mode-cpu64-vec" ABS 1.0E-01   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu64-t" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu64-state" ABS 0      0      0      0      0      0
+"linac_mode-cpu64-lost" ABS 0      0      0      0      0
+"linac_mode-one-thread" ABS 0      0
+"linac_mode-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu64-any-vec" ABS 1.0E-01   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu64-any-t" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu64-any-state" ABS 0      0      0      0      0      0
+"linac_mode-cpu64-any-lost" ABS 0      0      0      0      0
+"linac_mode-cpu32-vec" ABS 1.0E-01   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu32-t" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu32-state" ABS 0      0      0      0      0      0
+"linac_mode-cpu32-lost" ABS 0      0      0      0      0
+"linac_mode-cpu32-any-vec" ABS 1.0E-01   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu32-any-t" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-cpu32-any-state" ABS 0      0      0      0      0      0
+"linac_mode-cpu32-any-lost" ABS 0      0      0      0      0
+"linac_mode-cdev64-twin" ABS 0      0      0
+"linac_mode-cdev32-twin" ABS 0      0      0
+"linac_mode-hook-vec" ABS 1.0E-01   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-hook-t" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00
+"linac_mode-hook-state" ABS 0      0      0      0      0      0
+"linac_mode-hook-lost" ABS 0      0      0      0      0
+"linac_mode-by-bmad" ABS 0      0      0
+"linac_mode-alive" ABS 0   1000
+"s2e-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu64-state" ABS 0      0      0      0      0      0
+"s2e-cpu64-lost" ABS 0      0      0      0      0
+"s2e-one-thread" ABS 0      0
+"s2e-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu64-any-state" ABS 0      0      0      0      0      0
+"s2e-cpu64-any-lost" ABS 0      0      0      0      0
+"s2e-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu32-state" ABS 0      0      0      0      0      0
+"s2e-cpu32-lost" ABS 0      0      0      0      0
+"s2e-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"s2e-cpu32-any-state" ABS 0      0      0      0      0      0
+"s2e-cpu32-any-lost" ABS 0      0      0      0      0
+"s2e-cdev64-twin" ABS 0      0      0
+"s2e-cdev32-twin" ABS 0      0      0
+"s2e-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"s2e-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"s2e-hook-state" ABS 0      0      0      0      0      0
+"s2e-hook-lost" ABS 0      0      0      0      0
+"s2e-by-bmad" ABS 0      0      0
+"s2e-csr-tables" ABS 0    155      0      0      0      0      0
+"s2e-alive" ABS 0    200
+"mesh-sc-9x7x11-g1-cpu64" ABS 1.0E-06   0.00E+00
+"mesh-sc-9x7x11-g1-cpu64-state" ABS 0      0      0
+"mesh-sc-9x7x11-g1-cpu32" ABS 1.0E-02   0.00E+00
+"mesh-sc-9x7x11-g1-cpu32-state" ABS 0      0      0
+"mesh-sc-15x33x30-g0-cpu64" ABS 1.0E-06   0.00E+00
+"mesh-sc-15x33x30-g0-cpu64-state" ABS 0      0      0
+"mesh-sc-15x33x30-g0-cpu32" ABS 1.0E-02   0.00E+00
+"mesh-sc-15x33x30-g0-cpu32-state" ABS 0      0      0
+"cover-zoo-drift" ABS 0     14     14
+"cover-zoo-drift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-drift-state" ABS 0      0      0      0      0      0
+"cover-zoo-pipe" ABS 0      1      1
+"cover-zoo-pipe-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-pipe-state" ABS 0      0      0      0      0      0
+"cover-zoo-quadrupole" ABS 0      7      7
+"cover-zoo-quadrupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-quadrupole-state" ABS 0      0      0      0      0      0
+"cover-zoo-sextupole" ABS 0      1      1
+"cover-zoo-sextupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-sextupole-state" ABS 0      0      0      0      0      0
+"cover-zoo-solenoid" ABS 0      3      3
+"cover-zoo-solenoid-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-solenoid-state" ABS 0      0      0      0      0      0
+"cover-zoo-rfcavity" ABS 0      4      4
+"cover-zoo-rfcavity-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-rfcavity-state" ABS 0      0      0      0      0      0
+"cover-zoo-kicker" ABS 0      1      1
+"cover-zoo-kicker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-kicker-state" ABS 0      0      0      0      0      0
+"cover-zoo-hkicker" ABS 0      2      2
+"cover-zoo-hkicker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-hkicker-state" ABS 0      0      0      0      0      0
+"cover-zoo-vkicker" ABS 0      1      1
+"cover-zoo-vkicker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-vkicker-state" ABS 0      0      0      0      0      0
+"cover-zoo-rcollimator" ABS 0      1      1
+"cover-zoo-rcollimator-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-rcollimator-state" ABS 0      0      0      0      0      0
+"cover-zoo-ecollimator" ABS 0      1      1
+"cover-zoo-ecollimator-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-ecollimator-state" ABS 0      0      0      0      0      0
+"cover-zoo-monitor" ABS 0      1      1
+"cover-zoo-monitor-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-monitor-state" ABS 0      0      0      0      0      0
+"cover-zoo-instrument" ABS 0      1      1
+"cover-zoo-instrument-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-instrument-state" ABS 0      0      0      0      0      0
+"cover-zoo-marker" ABS 0      3      3
+"cover-zoo-marker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-marker-state" ABS 0      0      0      0      0      0
+"cover-zoo-aperture" ABS 0      2      0
+"cover-zoo-aperture-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-zoo-aperture-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-drift" ABS 0      8      8
+"cover-bunch_engine-drift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-drift-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-quadrupole" ABS 0      5      5
+"cover-bunch_engine-quadrupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-quadrupole-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-sextupole" ABS 0      1      1
+"cover-bunch_engine-sextupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-sextupole-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-octupole" ABS 0      1      1
+"cover-bunch_engine-octupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-octupole-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-solenoid" ABS 0      1      1
+"cover-bunch_engine-solenoid-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-solenoid-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-sbend" ABS 0      4      4
+"cover-bunch_engine-sbend-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-sbend-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-rfcavity" ABS 0      1      1
+"cover-bunch_engine-rfcavity-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-rfcavity-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-lcavity" ABS 0      1      1
+"cover-bunch_engine-lcavity-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-lcavity-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-wiggler" ABS 0      2      2
+"cover-bunch_engine-wiggler-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-wiggler-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-multipole" ABS 0      1      1
+"cover-bunch_engine-multipole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-multipole-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-ab_multipole" ABS 0      1      1
+"cover-bunch_engine-ab_multipole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-ab_multipole-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-kicker" ABS 0      1      1
+"cover-bunch_engine-kicker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-kicker-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-ecollimator" ABS 0      1      1
+"cover-bunch_engine-ecollimator-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-ecollimator-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-patch" ABS 0      2      2
+"cover-bunch_engine-patch-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-patch-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-marker" ABS 0      1      1
+"cover-bunch_engine-marker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-marker-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-runge_kutta" ABS 0      2      0
+"cover-bunch_engine-runge_kutta-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-runge_kutta-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-radiation" ABS 0     19      0
+"cover-bunch_engine-radiation-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-radiation-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-aperture" ABS 0      1      0
+"cover-bunch_engine-aperture-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-aperture-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-sr_wake" ABS 0      1      0
+"cover-bunch_engine-sr_wake-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-sr_wake-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-csr" ABS 0      4      0
+"cover-bunch_engine-csr-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-csr-state" ABS 0      0      0      0      0      0
+"cover-bunch_engine-space_charge" ABS 0      2      0
+"cover-bunch_engine-space_charge-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-bunch_engine-space_charge-state" ABS 0      0      0      0      0      0
+"cover-thin-drift" ABS 0     12     12
+"cover-thin-drift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-drift-state" ABS 0      0      0      0      0      0
+"cover-thin-quadrupole" ABS 0      6      6
+"cover-thin-quadrupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-quadrupole-state" ABS 0      0      0      0      0      0
+"cover-thin-sextupole" ABS 0      1      1
+"cover-thin-sextupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-sextupole-state" ABS 0      0      0      0      0      0
+"cover-thin-sbend" ABS 0      1      1
+"cover-thin-sbend-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-sbend-state" ABS 0      0      0      0      0      0
+"cover-thin-wiggler" ABS 0      3      3
+"cover-thin-wiggler-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-wiggler-state" ABS 0      0      0      0      0      0
+"cover-thin-undulator" ABS 0      1      1
+"cover-thin-undulator-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-undulator-state" ABS 0      0      0      0      0      0
+"cover-thin-multipole" ABS 0      4      4
+"cover-thin-multipole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-multipole-state" ABS 0      0      0      0      0      0
+"cover-thin-ab_multipole" ABS 0      3      3
+"cover-thin-ab_multipole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-ab_multipole-state" ABS 0      0      0      0      0      0
+"cover-thin-patch" ABS 0      4      4
+"cover-thin-patch-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-patch-state" ABS 0      0      0      0      0      0
+"cover-thin-marker" ABS 0      2      2
+"cover-thin-marker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-thin-marker-state" ABS 0      0      0      0      0      0
+"cover-rare-drift" ABS 0     11     11
+"cover-rare-drift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-drift-state" ABS 0      0      0      0      0      0
+"cover-rare-quadrupole" ABS 0      5      5
+"cover-rare-quadrupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-quadrupole-state" ABS 0      0      0      0      0      0
+"cover-rare-thick_multipole" ABS 0      3      3
+"cover-rare-thick_multipole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-thick_multipole-state" ABS 0      0      0      0      0      0
+"cover-rare-crab_cavity" ABS 0      2      3
+"cover-rare-crab_cavity-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-crab_cavity-state" ABS 0      0      0      0      0      0
+"cover-rare-marker" ABS 0      1      1
+"cover-rare-marker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-marker-state" ABS 0      0      0      0      0      0
+"cover-rare-fiducial" ABS 0      1      1
+"cover-rare-fiducial-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-fiducial-state" ABS 0      0      0      0      0      0
+"cover-rare-detector" ABS 0      1      1
+"cover-rare-detector-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-detector-state" ABS 0      0      0      0      0      0
+"cover-rare-fork" ABS 0      1      1
+"cover-rare-fork-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-fork-state" ABS 0      0      0      0      0      0
+"cover-rare-photon_fork" ABS 0      1      1
+"cover-rare-photon_fork-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-photon_fork-state" ABS 0      0      0      0      0      0
+"cover-rare-floor_shift" ABS 0      1      1
+"cover-rare-floor_shift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-floor_shift-state" ABS 0      0      0      0      0      0
+"cover-rare-fixer" ABS 0      1      1
+"cover-rare-fixer-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-rare-fixer-state" ABS 0      0      0      0      0      0
+"cover-s2e-drift" ABS 0     26     26
+"cover-s2e-drift-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-drift-state" ABS 0      0      0      0      0      0
+"cover-s2e-quadrupole" ABS 0     11     11
+"cover-s2e-quadrupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-quadrupole-state" ABS 0      0      0      0      0      0
+"cover-s2e-sextupole" ABS 0      1      1
+"cover-s2e-sextupole-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-sextupole-state" ABS 0      0      0      0      0      0
+"cover-s2e-sbend" ABS 0      4      4
+"cover-s2e-sbend-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-sbend-state" ABS 0      0      0      0      0      0
+"cover-s2e-lcavity" ABS 0      8      8
+"cover-s2e-lcavity-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-lcavity-state" ABS 0      0      0      0      0      0
+"cover-s2e-wiggler" ABS 0      2      2
+"cover-s2e-wiggler-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-wiggler-state" ABS 0      0      0      0      0      0
+"cover-s2e-marker" ABS 0      1      1
+"cover-s2e-marker-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-marker-state" ABS 0      0      0      0      0      0
+"cover-s2e-radiation" ABS 0     26      0
+"cover-s2e-radiation-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-radiation-state" ABS 0      0      0      0      0      0
+"cover-s2e-sr_wake" ABS 0      7      0
+"cover-s2e-sr_wake-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-sr_wake-state" ABS 0      0      0      0      0      0
+"cover-s2e-csr" ABS 0     11      0
+"cover-s2e-csr-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-csr-state" ABS 0      0      0      0      0      0
+"cover-s2e-space_charge" ABS 0      9      0
+"cover-s2e-space_charge-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"cover-s2e-space_charge-state" ABS 0      0      0      0      0      0
+"cover-not-tested" STR ""
+"fail-init" ABS 0      0      0      0
+"fail-init-reason" STR "the device failed: no memory for the particles or the slices"
+"fail-set_line" ABS 0      0      0      0
+"fail-set_line-reason" STR "the device failed: no memory for the particles or the slices"
+"fail-upload" ABS 0      0      0      0
+"fail-upload-reason" STR "the device failed: upload"
+"fail-download" ABS 0      0      0      0
+"fail-download-reason" STR "the device failed: download"
+"fail-track" ABS 0      0      0      0
+"fail-track-reason" STR "the device failed: track"
+"fail-range_dep" ABS 0      0      0      0
+"fail-range_dep-reason" STR "the device failed: range_dep"
+"fail-deposit" ABS 0      0      0      0
+"fail-deposit-reason" STR "the device failed: deposit"
+"fail-dept" ABS 0      0      0      0
+"fail-dept-reason" STR "the device failed: deposit"
+"fail-kick" ABS 0      0      0      0
+"fail-kick-reason" STR "the device failed: kick"
+"fail-moments" ABS 0      0      0      0
+"fail-moments-reason" STR "the device failed: moments"
+"fail-sigma" ABS 0      0      0      0
+"fail-sigma-reason" STR "the device failed: sigma"
+"fail-dep3" ABS 0      0      0      0
+"fail-dep3-reason" STR "the device failed: dep3"
+"fail-kick3" ABS 0      0      0      0
+"fail-kick3-reason" STR "the device failed: kick3"
+"fail-dep3d" ABS 0      0      0      0
+"fail-dep3d-reason" STR "the device failed: dep3d"
+"fail-sc3_green" ABS 0      0      0      0
+"fail-sc3_green-reason" STR "the device failed: sc3_green"
+"fail-sc3_solve" ABS 0      0      0      0
+"fail-sc3_solve-reason" STR "the device failed: sc3_solve"
+"fail-kick3d" ABS 0      0      0      0
+"fail-kick3d-reason" STR "the device failed: kick3d"
+"fail-mean_range" ABS 0      0      0      0
+"fail-mean_range-reason" STR "the device failed: mean_range"
+"fail-sc3_green_r" ABS 0      0      0      0
+"fail-sc3_green_r-reason" STR "the device failed: sc3_green_r"
+"fail-sigma_later" ABS 0      0      0      0
+"fail-sigma_later-reason" STR "the device failed: sigma"
+"fail-sigma_finish" ABS 0      0      0      0
+"fail-sigma_finish-reason" STR "the device failed: sigma"
+"fail-after" ABS 0      0
+"range-dep" ABS 0      0      0      0      0
+"sigma-later" ABS 0      0      0      0
+"fail-hook" ABS 0      0
+"origin-cdev64-twin" ABS 0      0      0
+"origin-cdev32-twin" ABS 0      0      0
+"origin-alive" ABS 0   2555
+"mode_short-cpu64-mean" ABS 1.0E-03  -0.00E+00
+"mode_short-cpu64-rms" ABS 1.0E-02   0.00E+00
+"mode_short-cpu64-by-bmad" ABS 0      0      0
+"mode_short-cpu64-any-mean" ABS 1.0E-03  -0.00E+00
+"mode_short-cpu64-any-rms" ABS 1.0E-02   0.00E+00
+"mode_short-cpu64-any-by-bmad" ABS 0      0      0
+"mode_short-cpu32-mean" ABS 1.0E-03  -0.00E+00
+"mode_short-cpu32-rms" ABS 1.0E-02   0.00E+00
+"mode_short-cpu32-by-bmad" ABS 0      0      0
+"mode_short-cpu32-any-mean" ABS 1.0E-03  -0.00E+00
+"mode_short-cpu32-any-rms" ABS 1.0E-02   0.00E+00
+"mode_short-cpu32-any-by-bmad" ABS 0      0      0
+"csr_far-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu64-state" ABS 0      0      0      0      0      0
+"csr_far-cpu64-lost" ABS 0      0      0      0      0
+"csr_far-cpu64-by-bmad" ABS 0      0      0
+"csr_far-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu64-any-state" ABS 0      0      0      0      0      0
+"csr_far-cpu64-any-lost" ABS 0      0      0      0      0
+"csr_far-cpu64-any-by-bmad" ABS 0      0      0
+"csr_far-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu32-state" ABS 0      0      0      0      0      0
+"csr_far-cpu32-lost" ABS 0      0      0      0      0
+"csr_far-cpu32-by-bmad" ABS 0      0      0
+"csr_far-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"csr_far-cpu32-any-state" ABS 0      0      0      0      0      0
+"csr_far-cpu32-any-lost" ABS 0      0      0      0      0
+"csr_far-cpu32-any-by-bmad" ABS 0      0      0
+"refused" STR "spin tracking is on"
+"refused-untouched" STR "TT"
