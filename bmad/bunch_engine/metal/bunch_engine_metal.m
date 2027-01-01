@@ -62,6 +62,12 @@ typedef struct {
 #define N_COPY 16
 #endif
 
+/* The most bytes of one copy on the GPU, a multiple of 4. A copy of more than 4 GiB ends without an error but leaves out what is
+ * beyond (macOS 27). Small, so that the tests need several. */
+#ifndef COPY_MOST
+#define COPY_MOST ((size_t)1 << 18)
+#endif
+
 /* These stay from one init to the next: making them takes longer than tracking a small bunch. */
 static id<MTLDevice> dev = nil;
 static id<MTLCommandQueue> queue = nil;
@@ -235,6 +241,12 @@ static int start_gpu(char *reason, int reason_len) {
 
 static id<MTLBuffer> new_buffer(size_t n_byte) {
   return [dev newBufferWithLength:n_byte > 0 ? n_byte : 4 options:MTLResourceStorageModeShared];
+}
+
+/* Copy all n_byte bytes of a to b, from byte at on. */
+static void copy_all(id<MTLBlitCommandEncoder> en, id<MTLBuffer> a, id<MTLBuffer> b, size_t at, size_t n_byte) {
+  for (size_t k = 0; k < n_byte; k += COPY_MOST)
+    [en copyFromBuffer:a sourceOffset:k toBuffer:b destinationOffset:at + k size:n_byte - k < COPY_MOST ? n_byte - k : COPY_MOST];
 }
 
 API int engd_version(void) { /* must equal eng_interface_version in bunch_engine_backend_mod.f90 */
@@ -753,8 +765,8 @@ API int engd32_sigma_later(const double *ref, const double *prev, double mr2, do
     cur = [queue commandBuffer];
     id<MTLBlitCommandEncoder> en = [cur blitCommandEncoder];
     if (!en) return 1;
-    [en copyFromBuffer:bv sourceOffset:0 toBuffer:job_buf[i] destinationOffset:0 size:nv];
-    [en copyFromBuffer:bal sourceOffset:0 toBuffer:job_buf[i] destinationOffset:nv size:na];
+    copy_all(en, bv, job_buf[i], 0, nv);
+    copy_all(en, bal, job_buf[i], nv, na);
     [en endEncoding];
     [cur commit];
     [sent addObject:cur];
