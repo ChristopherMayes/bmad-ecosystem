@@ -824,7 +824,125 @@ particle must be tracked either forward or backwards by an appropriate amount. S
 generally involves only very short distances, it is usually acceptable to ignore any fields and to
 propagate the particles as if they were in a field free region.
 
-%----------------------------------------------------------------
+%-------------------------------------------------------------------------
+\section{Bunch Tracking Engines}
+\label{s:bunch.engine}
+
+The module \vn{bunch_engine_mod} has routines that track a bunch many times faster than \vn{track_bunch}. The physics is the same: Each
+lattice element is reduced to a list of simple steps, using the same bookkeeping that the standard routines use, and the
+steps are done for many particles at once on the CPU or on a GPU (NVIDIA, or that of a Mac), in double or in single precision. Nothing changes for a program that does not
+call these routines.
+
+There are two ways to use this. The first is to track from the end of one element to the end of another:
+\begin{example}
+  use bunch_engine_mod
+  type (lat_struct) lat
+  type (bunch_struct) bunch
+  logical err
+  character(200) reason
+  ...
+  call bunch_engine_track (lat, bunch, 0, lat%n_ele_track, engine_gpu32\$, err, reason)
+  if (err) print *, trim(reason)
+\end{example}
+The engine argument can be \vn{engine_cpu64\$}, \vn{engine_cpu32\$}, \vn{engine_gpu64\$} or \vn{engine_gpu32\$}.
+To also have the bunch parameters along the way, give a \vn{bunch_track_struct} with the wanted distance between points in \vn{%ds_save}:
+\begin{example}
+  type (bunch_track_struct) bunch_track
+  ...
+  bunch_track%ds_save = 0.1
+  call bunch_engine_track (lat, bunch, 0, lat%n_ele_track, engine_gpu32\$, err, reason, bunch_track = bunch_track)
+\end{example}
+The points are then in \vn{bunch_track%pt(0:bunch_track%n_pt)}. Elements longer than \vn{%ds_save} are tracked in slices, as
+\tao does with \vn{comb_ds_save}.
+
+The other way to use the engine is
+\begin{example}
+  call bunch_engine_hook_on (engine_gpu32\$)
+\end{example}
+after which \vn{track1_bunch}, and thus \vn{track_bunch} and \vn{track_beam}, use the engine for every element that they can handle. 
+\vn{bunch_engine_hook_off} goes back to standard tracking. This needs no other change in a program but is slower, since the bunch is converted to and 
+from the internal format at every element.
+
+What is handled:
+\begin{itemize}
+\item Tracking methods \vn{bmad_standard}, \vn{runge_kutta} and \vn{fixed_step_runge_kutta}. The latter two with the standard 
+fields of magnets and cavities, with generalized gradient maps, and with grid field maps with linear interpolation.
+\item Most magnets including thin multipoles, \vn{lcavity}, \vn{rfcavity}, \vn{wiggler} and \vn{undulator} (planar and helical), \vn{patch}, and collimator elements
+including misalignments, multipoles, and apertures at the element ends. Relative and absolute time tracking.
+\item Radiation damping and fluctuations.
+\item 1D CSR (\vn{1_dim}), 3D space charge (\vn{fft_3d}), and longitudinal short-range wakes that do not depend on the transverse position.
+\end{itemize}
+Any other element is tracked with the standard routines. Not possible at all are spin tracking, backward tracking, lattice branches other than the
+first, and bunches with more than one particle species. A wake given by pseudo-modes is put on a table, which gives a different shot noise.
+
+The engine has its own version of each tracking formula, written so that it can run in single precision and on a GPU. The standard
+routines remain the reference: The regression test \vn{bunch_engine_test} tracks some forty cases with both and compares the
+particles one by one. What the engine tracks is a table, \vn{bunch_engine_cover} in the module \vn{bunch_engine_cover_mod}, with a line
+for each type of element and for each of the following:
+\begin{example}
+  runge_kutta    ! Runge-Kutta tracking through the field of an element.
+  radiation      ! Radiation damping and fluctuations.
+  aperture       ! Apertures and walls.
+  sr_wake        ! Short-range wakes.
+  csr            ! 1D CSR.
+  space_charge   ! 3D space charge.
+\end{example}
+A line can be switched off:
+\begin{example}
+  call bunch_engine_cover_set ("wiggler", .false., err)       ! "all": Every line.
+\end{example}
+The elements concerned are then tracked with the standard routines, inside the same call. Their results are those of the standard
+tracking and only speed is lost. This is the thing to do if a result of the engine is in doubt.
+
+After tracking, \vn{bunch_engine_com} has the elements that were tracked with the standard routines and the reasons:
+\begin{example}
+  do i = 1, bunch_engine_com%n_why
+    print *, bunch_engine_com%why_count(i), "  ", trim(bunch_engine_com%why_ele(i)), ": ", trim(bunch_engine_com%why(i))
+  enddo
+\end{example}
+Here \vn{why_count} is the number of elements with this reason and \vn{why_ele} is the first of them. The counts add up from call to call until
+\vn{n_why} and \vn{why_count} are set to zero. A typical reason is a tracking method or an element parameter that the engine does not have.
+
+In single precision the results typically differ from those in double precision by 1e-6 to 1e-3 of the beam size. That is enough for
+most simulations of a linac or a transport line, where the statistical noise of the collective effects is larger, and it is what makes
+a consumer GPU useful, since these are many times slower in double precision. Three things to know: The precision is relative to the
+size of the orbit and not to the size of the beam, so a beam far from the reference orbit loses digits. Runge-Kutta tracking through a
+cavity is the least accurate case, with errors of up to 5e-4 of the energy spread. And adaptive Runge-Kutta steps use a relative tolerance
+of no less than about 1e-6. It is good practice to compare a single precision run with one in double precision on the CPU before
+relying on it.
+
+The code for a GPU is in a library of its own. It is loaded when it is first used, so \bmad itself does not depend on it. There are two:
+\begin{itemize}
+\item \vn{libbmad_engine_cuda.so} for NVIDIA GPUs, in double and in single precision. It is made if \vn{ACC_ENABLE_CUDA} is set to \vn{"Y"} when
+\bmad is compiled (see the file \vn{util/dist_prefs}). The CUDA toolkit is needed for this.
+\item \vn{libbmad_engine_metal.dylib} for the GPU of a Mac, in single precision only, since these GPUs have no double precision. With
+\vn{engine_gpu64\$} the argument \vn{err} is set to True. The library is always made when \bmad is compiled on macOS and nothing has to be installed
+or switched on for it. It has been tested on Apple silicon.
+\end{itemize}
+The environment variable \vn{BMAD_BUNCH_ENGINE_LIB} can be set to the file name of the library if it is not found where the \bmad libraries are.
+
+The results on the GPU are those of the CPU in the same precision to the last bit. The one exception is 3D space charge on an NVIDIA GPU, where
+the Fourier transforms round differently. Setting \vn{bunch_engine_com%device_sc_solve} to False solves the space charge field on the CPU and
+removes that difference. If the GPU fails, for example because it has not enough memory, \vn{bunch_engine_track} sets \vn{err} to True and leaves the
+bunch as it was, and with \vn{bunch_engine_hook_on} the element is tracked with the standard routines.
+
+The engine calculates CSR with the mean arrival time of the bunch taken out of $z$, so the kicks do not depend on it. This is not so for the
+standard 1D CSR calculation, which makes its bins from $z$ as it is. For a bunch that is far from $z = 0$, for example from a beam file with
+absolute times and no time offset, $z = -\beta c \, (t - t_0)$ has a part in proportion to the velocity of each particle, and the two
+differ. With a time offset in the file that puts the bunch near $z = 0$ they agree.
+
+The random numbers of the radiation fluctuations are not those of the standard tracking, so with fluctuations the two agree in the statistics and not
+particle by particle. The seed for them is taken from \bmad's random number generator: With the same seed (see \vn{parameter[ran_seed]} and
+\vn{ran_seed_put}) a program gets the same result again. The CPU and the GPU use the same random numbers.
+
+A GPU pays off with many particles. With collective effects the CPU has to wait for the GPU in every step, which takes the same time for any number of
+particles, so with some ten thousand particles or fewer \vn{engine_cpu32\$} can be as fast or faster. The same is true for Runge-Kutta tracking
+through field maps on a Mac. It is worth trying both on the lattice at hand.
+
+The engine is new and should be considered experimental. The directory \vn{bmad/bunch_engine} has a \vn{README.md} file that explains how
+the code is organized and how it is kept in agreement with the standard tracking.
+
+%-------------------------------------------------------------------------
 \section{Spin Tracking}
 \label{s:spin.track}
 \index{tracking!spin}
