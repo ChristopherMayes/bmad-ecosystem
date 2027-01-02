@@ -95,6 +95,11 @@ In `/regression_tests`, we have:
   `./*_test` and compares the results based on `output.correct` files.
 - `test_snapshots.py`: this uses PyTao to validate bmad-doc lattice examples
   against a snapshot version.
+- `test_bunch_engine_tao.py`: this runs Tao with the bunch engine
+  (`global%bunch_engine`) and compares the beams and bunch parameters with
+  those of standard tracking. The lattices are in `bunch_engine_test/`, and
+  the `README.md` there describes the tests of the engine. Use
+  `--bunch-engine=cpu64,cpu32,gpu64,gpu32` to choose the backends.
 
 ## `test_snapshots.py`
 

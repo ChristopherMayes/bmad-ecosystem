@@ -182,6 +182,20 @@ wakefields.  Single particle tracking is used by default. The \vn{global%track_t
 Particle spin tracking has also been set up for single particle and many particle tracking. See
 Sections~\sref{s:globals} and \sref{s:beam.init} for details on setting up spin tracking.
 
+\index{global%bunch_engine}
+Many particle tracking of a single bunch can be done by the \bmad bunch tracking engine, which is generally many times faster than the
+standard tracking and can use a GPU. This is set by \vn{global%bunch_engine} (\sref{s:globals}) in the initialization file or on the
+command line:
+\begin{example}
+  set global bunch_engine = cpu64     ! Or: cpu32, gpu64, gpu32. standard: Standard tracking (the default).
+\end{example}
+Nothing else changes: The beam is saved at the same elements, and the bunch parameters and the data are calculated as before. Elements that
+the engine does not handle are tracked with the standard routines, and \tao prints how many there were, the first of them, and the reason.
+If the engine cannot be used at all, for example with more than one bunch or with spin tracking, \tao prints the reason and uses the standard
+tracking. To check the engine on a given lattice, track once with \vn{standard} and once with \vn{cpu64} and compare. The two should
+agree to about 1e-6 of the beam size, except with wakes given by pseudo-modes, where the shot noise differs. See the section on bunch
+tracking engines in the \bmad manual for what is handled and for the accuracy in single precision.
+
 %------------------------------------------------------------------------
 \section{Lattice Calculation}\index{lattice!calculation of}
 \label{s:lat.calc}

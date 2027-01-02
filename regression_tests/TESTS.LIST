@@ -6,6 +6,7 @@ backwards_time_track_test
 beam_test
 bbu_test   
 bookkeeper_test
+bunch_engine_test
 ! cathode_sc_test
 cesr_test
 closed_orbit_test

@@ -1,0 +1,21 @@
+! The CSR chicane with chamber shielding: four image charges on each side, 20 mm chamber height.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 500e6
+beginning[beta_a] = 20
+beginning[beta_b] = 20
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.02
+space_charge_com[n_bin] = 60
+space_charge_com[n_shield_images] = 4
+space_charge_com[beam_chamber_height] = 0.02
+b1: rbend, l = 0.3, angle = 0.06
+b2: rbend, l = 0.3, angle = -0.06
+d1: drift, l = 1.0
+d2: drift, l = 0.5
+qf: quadrupole, l = 0.2, k1 = 1.2
+qd: quadrupole, l = 0.2, k1 = -1.2, x_offset = 1e-4
+lat: line = (d2, b1, d1, b2, d2, b2, d1, b1, d2, qf, d2, qd, d2)
+use, lat
+*[csr_method] = 1_dim

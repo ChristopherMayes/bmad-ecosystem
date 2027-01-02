@@ -1,0 +1,16 @@
+! A low-energy transport line with 3D space charge (Bmad's fft_3d) in every element.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 10e6
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.1
+space_charge_com[n_bin] = 40
+d: drift, l = 0.4
+qf: quadrupole, l = 0.2, k1 = 6
+qd: quadrupole, l = 0.2, k1 = -6, y_offset = 1e-4
+lat: line = (d, qf, d, qd, d, qf, d, qd, d)
+use, lat
+*[space_charge_method] = fft_3d

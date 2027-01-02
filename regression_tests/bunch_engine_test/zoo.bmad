@@ -1,0 +1,33 @@
+! One of each element the kernels cover beyond the first set: kickers, collimators, elements that are
+! off, solenoids, rf cavities, and quadrupole and sextupole fringes.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 5e7
+beginning[beta_a] = 8
+beginning[beta_b] = 8
+d: drift, l = 0.3
+hk: hkicker, l = 0.2, kick = 2e-4, x_offset = 1e-4, tilt = 0.1
+vk: vkicker, l = 0.2, kick = -1e-4, y_pitch = 1e-4
+k0: hkicker, kick = 1e-4
+kk: kicker, l = 0.3, hkick = 1e-4, vkick = 2e-4, tilt = 0.2, ds_step = 0.1
+pk: pipe, l = 0.4, hkick = 5e-5, x_offset = 2e-4
+ins: instrument, l = 0.2, y_offset = 1e-4, x_pitch = 1e-4, hkick = 1e-5
+mo: monitor, l = 0.1, tilt = 0.3
+ec: ecollimator, l = 0.2, x_limit = 6e-3, y_limit = 5e-3, x_offset = 3e-4, tilt = 0.3
+rc: rcollimator, l = 0.2, x1_limit = 7e-3, x2_limit = 6e-3, y_limit = 7e-3, y_offset = 2e-4, tilt = 0.1
+qoff: quadrupole, l = 0.3, k1 = 5, is_on = F, x_offset = 1e-3
+q0: quadrupole, k1 = 1, l = 0, b2 = 0.01
+qf: quadrupole, l = 0.3, k1 = 2.0, fringe_type = full, fq1 = -2e-3, fq2 = 1e-4, x_offset = 1e-4
+qs: quadrupole, l = 0.3, k1 = -2.0, fringe_type = soft_edge_only, fq1 = -1e-3, fq2 = 2e-4, tilt = 0.01
+qh: quadrupole, l = 0.3, k1 = 1.5, fringe_type = hard_edge_only, fringe_at = entrance_end, b3 = 5, ds_step = 0.1
+sf: sextupole, l = 0.2, k2 = 30, fringe_type = full, y_offset = 1e-4, ds_step = 0.05
+sol: solenoid, l = 0.5, ks = 1.5, x_offset = 1e-4, y_pitch = 1e-4
+sol2: solenoid, l = 1.2, ks = -6.0, b1 = 0.01, ds_step = 0.3
+rf1: rfcavity, l = 0.6, voltage = 2e6, rf_frequency = 1.3e9, phi0 = 0.1, x_offset = 1e-4, y_pitch = 5e-5, ds_step = 0.1
+rf0: rfcavity, voltage = 1e5, rf_frequency = 5e8, phi0 = 0.4
+rf2: rfcavity, l = 0.3, voltage = 5e5, rf_frequency = 2.856e9, phi0 = -0.2, b1 = 0.002
+m1: marker, superimpose, ref = sol2, offset = 0.2
+m2: marker, superimpose, ref = rf1, offset = -0.1
+lat: line = (hk, d, vk, k0, d, kk, pk, ins, mo, d, ec, d, rc, qoff, q0, d, qf, d, qs, d, qh, d, sf, d, sol, d, sol2, d, rf1, d, rf0, rf2, d, qf, d, qs)
+use, lat

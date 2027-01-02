@@ -1,0 +1,30 @@
+! Thin multipoles, multipoles of high order, helical wigglers, wigglers with multipoles and kicks, and patches that change
+! the reference energy, at an energy low enough for the velocity to matter.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 20e6
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+d: drift, l = 0.2
+m1: multipole, k1l = 0.05, t1, k2l = 0.3, t2 = 0.1, tilt = 0.2, x_offset = 1e-4
+m2: multipole, k3l = 20, x_offset = 2e-4
+m3: multipole, k1l = 0.03, k1sl = 0.02, k2sl = -0.4
+m4: multipole, k9l = 1e18, t9 = 0.05
+a1: ab_multipole, b1 = 0.02, a1 = -0.03, b3 = 5, tilt = 0.4, y_offset = 1e-4
+a2: ab_multipole, a0 = 1e-4, b0 = -5e-5, b7 = 3e12, a12 = 1e24, tilt = 0.1, x_offset = 1e-4
+a0: ab_multipole
+q1: quadrupole, l = 0.2, k1 = 3, b9 = 1e16, a6 = 1e9, ds_step = 0.05, tilt = 0.01
+q2: quadrupole, l = 0.2, k1 = -3
+b1: sbend, l = 0.3, angle = 0.05, b7 = 1e12, ds_step = 0.1
+sx: sextupole, l = 0.1, k2 = 10, b8 = 1e13
+h1: wiggler, l = 0.6, l_period = 0.03, b_max = 0.05, field_calc = helical_model, tracking_method = bmad_standard, x_offset = 1e-4, tilt = 0.1
+h2: wiggler, l = 0.6, l_period = 0.03, b_max = 0.05, field_calc = helical_model, tracking_method = bmad_standard, hkick = 1e-4, y_pitch = 1e-4
+w1: undulator, l = 0.6, l_period = 0.03, b_max = 0.06, kx = 30, field_calc = planar_model, tracking_method = bmad_standard, b2 = 0.05, vkick = -5e-5, ds_step = 0.1, tilt = 0.2
+mk: marker, superimpose, ref = h2, offset = 0.07
+p1: patch, e_tot_offset = 1e6, x_offset = 1e-4, y_pitch = 1e-3, z_offset = 0.1
+p2: patch, e_tot_offset = -3e6, x_pitch = -2e-3, t_offset = 1e-13, tilt = 0.1, z_offset = 0.05
+p3: patch, e_tot_offset = 2e6, x_offset = 2e-4, x_pitch = 1e-3, z_offset = 0.07, tracking_method = runge_kutta
+p4: patch, e_tot_set = 30e6
+lat: line = (d, m1, d, q1, d, m2, a1, d, q2, p1, d, m3, a2, h1, d, q1, m4, d, p2, q2, w1, d, b1, p3, d, h2, q1, d, sx, a0, d, p4, q2, d)
+use, lat

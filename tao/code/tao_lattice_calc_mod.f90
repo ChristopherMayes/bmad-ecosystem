@@ -437,6 +437,7 @@ subroutine tao_beam_track (u, tao_lat, ix_branch, beam, calc_ok)
 use wake_mod, only: zero_lr_wakes_in_lat
 use beam_utils, only: calc_bunch_params
 use radiation_mod, only: radiation_map_setup
+use tao_bunch_engine_mod, only: tao_engine_beam_track
 
 implicit none
 
@@ -469,7 +470,12 @@ integer, allocatable :: ix_ele(:)
 character(*), parameter :: r_name = "tao_beam_track"
 
 logical calc_ok, print_err, err, new_beam_file, can_save
-logical comb_calc_on, csr_sc_on, radiation_on
+logical comb_calc_on, csr_sc_on, radiation_on, done
+
+! Track with the bunch engine if wanted and possible
+
+call tao_engine_beam_track (u, tao_lat, ix_branch, beam, calc_ok, done)
+if (done) return
 
 ! Initialize 
 

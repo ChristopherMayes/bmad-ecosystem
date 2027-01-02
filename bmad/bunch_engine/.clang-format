@@ -1,0 +1,13 @@
+# Layout of the C and CUDA sources of the bunch engine: one statement per line, 2 spaces, as the Fortran.
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 130
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+SortIncludes: Never
+ReflowComments: Never
+AlignEscapedNewlines: Left
+PointerAlignment: Right

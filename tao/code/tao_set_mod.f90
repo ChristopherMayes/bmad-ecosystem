@@ -537,7 +537,7 @@ iu = tao_open_scratch_file (err);  if (err) return
 ios = 0
 
 select case (who)
-case ('random_engine', 'random_gauss_converter', 'track_type', 'quiet', 'prompt_color', &
+case ('random_engine', 'random_gauss_converter', 'track_type', 'bunch_engine', 'quiet', 'prompt_color', &
       'prompt_string', 'optimizer', 'print_command', 'var_out_file', 'history_file')
   val = quote(value_str)
 
@@ -613,6 +613,12 @@ case ('rf_on')
 case ('track_type')
   if (unquote(value_str) /= 'single' .and. unquote(value_str) /= 'beam') then
     call out_io (s_error$, r_name, 'BAD VALUE. MUST BE "single" OR "beam".')
+    return
+  endif
+  s%u%calc%lattice = .true.
+case ('bunch_engine')
+  if (all(unquote(value_str) /= tao_bunch_engine_name)) then
+    call out_io (s_error$, r_name, 'BAD VALUE. MUST BE "standard", "cpu64", "cpu32", "gpu64", OR "gpu32".')
     return
   endif
   s%u%calc%lattice = .true.

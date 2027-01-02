@@ -1,0 +1,18 @@
+! 3D space charge (Bmad's fft_3d) in cavities that change the energy a lot: from 1 to 11 MeV and then to 21 MeV. The energy that
+! the space charge field is calculated with has to be that of the bunch at each kick.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[p0c] = 1e6
+beginning[beta_a] = 1
+beginning[beta_b] = 1
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.05
+space_charge_com[n_bin] = 40
+d: drift, l = 0.1
+c1: lcavity, l = 1, rf_frequency = 1.3e9, voltage = 10e6
+q: quadrupole, l = 0.1, k1 = 1
+c2: c1, tracking_method = runge_kutta
+lat: line = (d, c1, q, c2, d)
+use, lat
+*[space_charge_method] = fft_3d

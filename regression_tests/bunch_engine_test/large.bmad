@@ -1,0 +1,26 @@
+! Orbits that become too large: Bmad's orbit_too_large, with a limit of a few beam sizes in place of 1 km. Particles are
+! lost in every kind of element, by position and (at the strong thin multipoles) by transverse momentum.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[p0c] = 1e8
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+! The strong multipoles come first, so that the later elements get large angles
+bmad_com[max_aperture_limit] = 4e-3
+
+d: drift, l = 0.5
+q1: quadrupole, l = 0.3, k1 = 6
+q2: quadrupole, l = 0.3, k1 = -6, b2 = 30, y_offset = 1e-4
+s1: sextupole, l = 0.2, k2 = 100
+b1: sbend, l = 0.5, angle = 0.1, e1 = 0.05, e2 = 0.05
+b2: sbend, l = 0.5, angle = 0.1, k1 = -3, b3 = 200, x_offset = 5e-5
+sl: solenoid, l = 0.4, bs_field = 1
+k1: kicker, l = 0.2, hkick = 5e-4, vkick = -4e-4
+rq: quadrupole, l = 0.3, k1 = 5, tracking_method = fixed_step_runge_kutta, ds_step = 0.05
+cv: lcavity, l = 1, rf_frequency = 1.3e9, voltage = 2e7, n_rf_steps = 3
+m1: multipole, k3l = 3e8
+m2: ab_multipole, a7 = 1e18
+last: drift, l = 0
+l1: line = (d, m1, d, m2, d, q1, d, q2, s1, d, b1, b2, d, sl, k1, rq, d, cv, d, last)
+use, l1

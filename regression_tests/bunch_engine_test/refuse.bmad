@@ -1,0 +1,21 @@
+! Elements the kernels refuse, between ones they take: those are left to Bmad.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 500e6
+beginning[beta_a] = 20
+beginning[beta_b] = 20
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.05
+space_charge_com[n_bin] = 60
+d: drift, l = 0.5, csr_method = 1_dim
+q: quadrupole, l = 0.2, k1 = 1.2
+sol: solenoid, l = 0.3, ks = 0.5
+bk: sbend, l = 0.3, angle = 0.05, k1 = 0.3, csr_method = 1_dim
+bm: sbend, l = 0.3, angle = -0.05, x_offset = 1e-4, csr_method = 1_dim
+b: sbend, l = 0.3, angle = 0.05, csr_method = 1_dim
+sq: sol_quad, l = 0.3, ks = 0.5, k1 = 0.8
+bf: sbend, l = 0.3, angle = 0.05, fringe_type = full, e1 = 0.02
+qs: quadrupole, l = 0.2, k1 = -1.0, tracking_method = symp_lie_ptc
+lat: line = (d, q, sol, d, bk, sq, d, b, d, bf, d, qs, d, bm, q, d)
+use, lat

@@ -1,0 +1,14 @@
+! The CSR chicane with Runge-Kutta elements: bends with adaptive and fixed steps, a quadrupole given by a
+! generalized gradient map (and cut by a marker), a Runge-Kutta quadrupole with an offset.
+call, file = gg.bmad
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.02
+space_charge_com[n_bin] = 60
+b1: rbend, l = 0.3, angle = 0.06, tracking_method = runge_kutta
+b2: rbend, l = 0.3, angle = -0.06, tracking_method = fixed_step_runge_kutta, ds_step = 0.01
+d1: drift, l = 1.0
+d2: drift, l = 0.5
+qd: quadrupole, l = 0.2, k1 = -1.2, x_offset = 1e-4, tracking_method = runge_kutta
+c_line: line = (d2, b1, d1, b2, d2, b2, d1, b1, d2, qg, d2, qd, d2)
+use, c_line
+*[csr_method] = 1_dim

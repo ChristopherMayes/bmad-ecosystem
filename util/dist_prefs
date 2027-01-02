@@ -89,6 +89,20 @@ export ACC_ENABLE_OPENMP="N"
 
 
 #-----------------------------------------------------------
+# Setting the variable ACC_ENABLE_CUDA here to "Y" will make the
+# library libbmad_engine_cuda.so for the bunch engine on NVIDIA
+# GPUs. The CUDA toolkit is needed for this. Bmad loads the library
+# at run time and does not need it otherwise.
+#
+# ACC_CUDA_ARCH can be set to the GPU generations to compile for,
+# separated by semicolons. EG: "80" for an A100, "89" for an RTX 40.
+# The default is all major ones.
+#-----------------------------------------------------------
+export ACC_ENABLE_CUDA="N"
+export ACC_CUDA_ARCH=""
+
+
+#-----------------------------------------------------------
 # Setting the variable ACC_ENABLE_MPI here to "Y"
 # will enable OpenMPI support during the production build.
 #

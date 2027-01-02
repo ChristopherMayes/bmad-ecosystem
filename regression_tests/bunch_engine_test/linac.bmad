@@ -1,0 +1,17 @@
+! A low-energy linac: standing-wave and traveling-wave cavities off crest, with errors, 10 MeV upward.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 10e6
+beginning[beta_a] = 8
+beginning[beta_b] = 8
+c1: lcavity, l = 1.038, rf_frequency = 1.3e9, voltage = 15e6, phi0 = -0.03, n_cell = 9
+c2: lcavity, l = 1.038, rf_frequency = 1.3e9, voltage = 15e6, phi0 = 0.02, voltage_err = 3e4, phi0_err = 1e-3, &
+             x_offset = 2e-4, y_pitch = 1e-4, n_rf_steps = 20
+c3: lcavity, l = 0.6, rf_frequency = 3.9e9, voltage = -4e6, phi0 = 0.05, cavity_type = traveling_wave, y_offset = -1e-4
+c4: lcavity, l = 1.2, rf_frequency = 1.3e9, voltage = 15e6, phi0 = -0.06
+q1: quadrupole, l = 0.2, k1 = 2.0
+q2: quadrupole, l = 0.2, k1 = -2.0, x_offset = 1e-4
+d: drift, l = 0.3
+lat: line = (c1, d, q1, d, c2, d, q2, d, c4, d, q1, c3, d, c1, d, q2, d, c2, d, q1, d, c4, d, c1, d)
+use, lat

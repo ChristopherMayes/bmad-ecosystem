@@ -1,0 +1,35 @@
+! The types of element that no other lattice here has: a thick multipole, a crab cavity without voltage (with
+! voltage it is left to Bmad), and the types that do nothing to a particle: fiducial, detector, fork, photon_fork,
+! floor_shift and fixer. The forks lead to branches that are not tracked.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 1e9
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+
+d: drift, l = 0.5
+q1: quadrupole, l = 0.2, k1 = 1.2
+q2: quadrupole, l = 0.2, k1 = -1.2
+
+tm1: thick_multipole, l = 0.3, b2 = 0.8, a3 = 40, ds_step = 0.1
+tm2: thick_multipole, l = 0.2, a1 = 0.02, b4 = 3e3, x_offset = 2e-4, y_pitch = 1e-4, tilt = 0.3, num_steps = 4
+tm0: thick_multipole, l = 0.25
+
+cc1: crab_cavity, l = 0.4, rf_frequency = 400e6, voltage = 0
+cc2: crab_cavity, l = 0.4, rf_frequency = 400e6, voltage = 0, x_offset = 3e-4, x_pitch = 1e-4
+cc3: crab_cavity, l = 0.4, rf_frequency = 400e6, voltage = 1e5
+
+fid: fiducial
+det: detector, aperture_type = rectangular
+fs: floor_shift, x_offset = 0.01, z_offset = 0.1, x_pitch = 0.002
+fx: fixer
+fk: fork, to_line = side
+pf: photon_fork, to_line = xray
+
+side: line = (d)
+xray: line = (d)
+xray[e_tot] = 5e3
+
+ring: line = (d, q1, d, tm1, d, fid, q2, d, det, cc1, d, fk, q1, d, tm2, fs, d, cc2, q2, d, pf, tm0, d, fx, q1, d, cc3, d)
+use, ring

@@ -1,0 +1,4 @@
+! The lattice csr_3d with chamber shielding. The plates turn with the orbit from one kick point to the next.
+call, file = csr_3d.bmad
+space_charge_com[n_shield_images] = 2
+space_charge_com[beam_chamber_height] = 0.02

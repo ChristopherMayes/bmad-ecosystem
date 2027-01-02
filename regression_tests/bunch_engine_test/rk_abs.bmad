@@ -1,0 +1,32 @@
+! Runge-Kutta cavities in three passes, in absolute time, with apertures checked inside: the bmad_standard field (standing and
+! traveling wave, longitudinal modes), an rz and an xyz RF field map, elliptical, rectangular and round wall3d apertures.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 20e6
+bmad_com[absolute_time_tracking] = T
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+call, file = rf_maps.bmad
+cav_rz[tracking_method] = fixed_step_runge_kutta
+cav_rz[ds_step] = 0.007
+cav_xyz[aperture_at] = continuous
+cav_xyz[x1_limit] = 0.018
+cav_xyz[x2_limit] = 0.019
+cav_xyz[y1_limit] = 0.019
+cav_xyz[y2_limit] = 0.018
+cav_xyz[tracking_method] = fixed_step_runge_kutta
+cav_xyz[ds_step] = 0.01
+cav_xyz[y_offset] = 2e-4
+s1: lcavity, l = 1.0, rf_frequency = 1.3e9, voltage = 6e6, phi0 = -0.03, tracking_method = runge_kutta, &
+    aperture_at = continuous, aperture_type = elliptical, x1_limit = 0.02, x2_limit = 0.022, y1_limit = 0.018, y2_limit = 0.018
+s2: lcavity, l = 0.6, rf_frequency = 2.856e9, voltage = 3e6, phi0 = 0.02, cavity_type = traveling_wave, tracking_method = runge_kutta, &
+    aperture_at = continuous, x1_limit = 0.02, x2_limit = 0.02
+r1: rfcavity, l = 0.5, rf_frequency = 1.3e9, voltage = 5e5, phi0 = 0.2, tracking_method = runge_kutta
+q1: quadrupole, l = 0.2, k1 = 2.5
+q2: quadrupole, l = 0.2, k1 = -2.5
+d: drift, l = 0.25
+m1: marker, superimpose, ref = s1, offset = 0.1
+module: line[multipass] = (s1, d, cav_rz, d, cav_xyz)
+lat: line = (d, q1, module, d, q2, d, s2, d, q1, d, module, d, q2, r1, d, q1, d, module, d)
+use, lat

@@ -680,6 +680,7 @@ type tao_global_struct:
   random_engine = "pseudo"          ! Random number engine to use
   random_gauss_converter = "exact"  ! Uniform to gauss conversion method
   track_type = "single"             ! "single" or "beam" 
+  bunch_engine = "standard"         ! "standard", "cpu64", "cpu32", "gpu64", or "gpu32"
   prompt_string = "Tao"
   prompt_color = "DEFAULT"          ! See read_a_line routine for possible settings.
   optimizer     = "de"              ! optimizer to use.
@@ -759,6 +760,23 @@ curves'' used in plotting.  This can be used to speed up \tao as discussed in
 When optimizing, if the fractional change in the merit function over one \vn{loop} (set by
 \vn{global%n_opti_loops}) is below the value of \vn{global%dmerit_stop_value}, optimization 
 will stop. The default value is zero. Also see \vn{global%merit_stop_value}.
+%
+  \item{\vn{global%bunch_engine}} \Newline
+Beams can be tracked by compact versions of the \bmad tracking and collective effects routines. This is generally many times
+faster than the standard tracking (see the section on bunch tracking engines in the \bmad manual). Possible settings are:
+\begin{example}
+  "standard" ! Standard tracking. The default.
+  "cpu64"    ! On the CPU in double precision.
+  "cpu32"    ! On the CPU in single precision.
+  "gpu64"    ! On the GPU in double precision. Not on a Mac.
+  "gpu32"    ! On the GPU in single precision.
+\end{example}
+The number of CPU threads used is set by \vn{global%n_threads}. An element that the engine does not handle is tracked with
+the standard ones, and \tao prints how many there were and why. The engine is not used if there is more than one bunch, with
+spin tracking, for any lattice branch but the first, or if there is no GPU when one is asked for.
+\tao then prints a warning with the reason and uses the standard tracking. When the engine was used, \tao prints which one and
+the time taken. The random numbers of the radiation fluctuations depend on \vn{global%random_seed} but are not those of the
+standard tracking.
 %
   \item{\vn{global%lattice_calc_on}} \Newline
 \vn{global%lattice_calc_on} controls whether lattice calculations are done when there are changes in

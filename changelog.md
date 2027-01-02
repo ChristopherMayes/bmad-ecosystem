@@ -10,6 +10,10 @@ Types of entries:
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+- 2027-01-01 Fixed: With `space_charge_method = fft_3d`, the energy at the exit of an element was used for all of the space charge
+  kicks in the element. In an accelerating cavity the transverse kicks were too weak. The energy is now that of the bunch at
+  each kick. Issue #2383.
+
 - 2027-01-01 Fixed: The `1_dim` CSR calculation now ignores the orbit discontinuity of a zero length element like a `gkicker`.
   Before, this was treated as motion of the beam. Also fixed: The orbit discontinuities of several `match`
   elements are added together, a `match` element near the beginning of the lattice is handled correctly, and the orbit at
@@ -45,6 +49,16 @@ Types of entries:
 - 2026-12-28 Fixed: The `tilt` of a `multipole` element was ignored if any of its `KnSL` was nonzero (#2348). This
   affected `bmad_standard` tracking, the floor geometry with `K0L`, and the MAD and Elegant lattice writers.
   Regression test `pytao/kicks/test_multipole_tilt.py`.
+
+- 2026-12-27 Added: The bunch engine, which tracks a bunch many times faster: on the CPU or on an NVIDIA GPU in double
+  or single precision, or on the GPU of a Mac (Metal) in single precision. Covers `bmad_standard` and `runge_kutta`
+  tracking, radiation, 1D CSR, 3D space charge, and longitudinal short-range wakes. Elements that are not covered are
+  tracked by the standard routines. Use: `bunch_engine_track` or `bunch_engine_hook_on` in the new module
+  `bunch_engine_mod`, or `set global bunch_engine = <type>` in Tao. The default is the standard tracking. The library
+  for NVIDIA GPUs is made if `ACC_ENABLE_CUDA` is set in `util/dist_prefs`. The one for a Mac is always made on macOS
+  and needs no other software. Both are loaded at run time. Tao's comb of bunch parameters (`comb_ds_save`) is
+  supported. See the Bmad manual section "Bunch Tracking Engines". New
+  regression test `bunch_engine_test`.
 
 - 2026-12-24 Fixed: In translating to MAD-8, MAD-X or Elegant, an element with a finite `hkick` or `vkick` (EG: a
   `quadrupole`) was replaced by two kickers and a unit matrix, so the element's own fields and length were lost.

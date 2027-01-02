@@ -1,0 +1,13 @@
+! Adaptive Runge-Kutta through cavities of high frequency and gradient. In FP32 the position along the element has a rounding
+! error, and with it the field. Near a zero of px, py or pz no step is short enough then for the tolerance.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 100e6
+beginning[beta_a] = 2
+beginning[beta_b] = 2
+d: drift, l = 0.1
+c1: lcavity, l = 1.0, rf_frequency = 11.4e9, voltage = 80e6, phi0 = -0.1, tracking_method = runge_kutta
+c2: lcavity, l = 1.0, rf_frequency = 3.9e9, voltage = -40e6, phi0 = 0.02, tracking_method = runge_kutta
+lat: line = (d, c1, d, c2, d)
+use, lat

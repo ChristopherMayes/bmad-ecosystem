@@ -1,0 +1,60 @@
+! A bit of everything that the bunch engine does, in one line.
+
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 50e6
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.05
+space_charge_com[n_bin] = 40
+space_charge_com[particle_bin_span] = 2
+
+d1: drift, l = 0.3
+dsc: drift, l = 0.2, space_charge_method = fft_3d
+q1: quadrupole, l = 0.2, k1 = 4, x_offset = 1e-4, tilt = 0.01, b2 = 3, fringe_type = full
+q2: quadrupole, l = 0.2, k1 = -4, y_offset = -2e-4, x_pitch = 1e-4
+q3: quadrupole, l = 0.2, k1 = 3, space_charge_method = fft_3d
+q4: quadrupole, l = 0.2, k1 = -3, tracking_method = runge_kutta
+s1: sextupole, l = 0.1, k2 = 20
+o1: octupole, l = 0.1, k3 = 100
+k1: kicker, l = 0.1, hkick = 1e-4, vkick = -1e-4
+sol: solenoid, l = 0.2, ks = 0.5
+m1: multipole, k1l = 0.01, t1, k2sl = 0.2
+m2: ab_multipole, a1 = 0.01, b8 = 1e14, tilt = 0.1, x_offset = 1e-4
+p1: patch, x_offset = 1e-4, y_pitch = 1e-4, z_offset = 1e-3
+p2: patch, e_tot_offset = 1e6, x_offset = -1e-4, z_offset = 0.01
+c1: lcavity, l = 1.038, rf_frequency = 1.3e9, voltage = 15e6, phi0 = -0.03, n_cell = 9, x_offset = 1e-4, 
+  sr_wake = {z_scale = 1.0, amp_scale = 1.0, scale_with_length = T, z_max = 0.02,
+    z_long = {time_based = F, smoothing_sigma = 0, position_dependence = none,
+      w = {-0.012 2.5e13, -0.009 3.5e13, -0.006 4.8e13, -0.003 6.5e13, 0 4.5e13, 0.003 0, 0.006 0, 0.009 0, 0.012 0.0,
+    }}}
+rf: rfcavity, l = 0.5, rf_frequency = 1.3e9, voltage = 1e6, phi0 = 0.1
+b1: sbend, l = 0.2, angle = 0.05, e2 = 0.05, csr_method = 1_dim
+b2: sbend, l = 0.2, angle = -0.05, e1 = -0.05, k1 = 0.1, roll = 1e-3
+db: drift, l = 0.4, csr_method = 1_dim
+wig: wiggler, l = 0.3, l_period = 0.03, b_max = 0.3, field_calc = planar_model
+hel: wiggler, l = 0.3, l_period = 0.03, b_max = 0.1, field_calc = helical_model, b1 = 0.01, ds_step = 0.1, x_offset = 1e-4
+col: ecollimator, l = 0.1, x_limit = 2.2e-3, y_limit = 2.2e-3
+egg: em_field, l = 0.2, field_calc = fieldmap, tracking_method = fixed_step_runge_kutta, ds_step = 0.02, x_offset = 1e-4,
+  gen_gradients = {field_type = electric, ele_anchor_pt = center, dz = 0.02, g_ref = 0,
+    curve = {kind = b, n = 2, derivs = {
+      -0.12: 22218 1.66635e+06 1.1109e+08,
+      -0.10: 87873.9 5.49212e+06 2.88336e+08,
+      -0.08: 270671 1.35335e+07 5.07507e+08,
+      -0.06: 649305 2.43489e+07 5.07269e+08,
+      -0.04: 1.21306e+06 3.03265e+07 0,
+      -0.02: 1.76499e+06 2.20624e+07 -8.27341e+08,
+       0.00: 2e+06 -0 -1.25e+09,
+       0.02: 1.76499e+06 -2.20624e+07 -8.27341e+08,
+       0.04: 1.21306e+06 -3.03265e+07 0,
+       0.06: 649305 -2.43489e+07 5.07269e+08,
+       0.08: 270671 -1.35335e+07 5.07507e+08,
+       0.10: 87873.9 -5.49212e+06 2.88336e+08,
+       0.12: 22218 -1.66635e+06 1.1109e+08 }}}
+sq: sol_quad, l = 0.1, ks = 0.1, k1 = 1          ! Not done by the kernels
+
+lat: line = (d1, dsc, q1, q2, q3, d1, s1, o1, k1, c1, d1, q4, sol, m1, p1, rf, b1, db, b2, b2, db, b1, d1, q2, col, wig, m2, p2, hel, egg, sq, d1)
+use, lat

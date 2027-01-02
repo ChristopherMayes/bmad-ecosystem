@@ -1,0 +1,16 @@
+! Longitudinal pseudo-mode wakes of which one decays in 0.3 um. That is one bin of the table the bunch engine makes for
+! the bunch of 0.6 mm in test_mode_short. The integral of each mode over the distance is about the same.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 1e9
+beginning[beta_a] = 10
+beginning[beta_b] = 10
+w: pipe, l = 1, sr_wake = {
+  scale_with_length = T,
+  longitudinal = {3.4e18, 3.4e6, 0, 0.25, none},
+  longitudinal = {1.0e17, 1.0e5, 3.0e4, 0.2, none},
+  longitudinal = {5.0e15, 5.0e3, -1.0e3, 0.3, none},
+  z_max = 0.1}
+lat: line = (w)
+use, lat

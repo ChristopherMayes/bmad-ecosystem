@@ -1,0 +1,28 @@
+! CSR with elements that the fast source search of the engine does not go through: a drift of negative length and
+! a patch that only turns the reference line (a beam off its axis steps back by x * x_pitch in one of the pair).
+! The kick tables whose source points reach these are left to Bmad's csr_bin_kicks, and the test program writes how
+! many. The match element with an orbit jump is no such element. It is tracked by Bmad.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 500e6
+beginning[beta_a] = 20
+beginning[beta_b] = 20
+bmad_com[csr_and_space_charge_on] = T
+space_charge_com[ds_track_step] = 0.02
+space_charge_com[n_bin] = 60
+b1: rbend, l = 0.3, angle = 0.06
+b2: rbend, l = 0.3, angle = -0.06
+d1: drift, l = 1.0
+d2: drift, l = 0.5
+d3: drift, l = 0.55
+d4: drift, l = 0.4
+po: patch, z_offset = 0.1, x_offset = 1e-3
+pa: patch, x_pitch = 1e-3
+pb: patch, x_pitch = -1e-3
+dn: drift, l = -0.05
+mt: match, x1 = 1e-4, beta_a0 = 20, beta_b0 = 20, beta_a1 = 20, beta_b1 = 20
+qf: quadrupole, l = 0.2, k1 = 1.2
+lat: line = (d2, b1, d1, b2, d3, dn, b2, po, d4, pa, pb, d2, b1, d2, mt, b1, d2, qf, d2)
+use, lat
+*[csr_method] = 1_dim

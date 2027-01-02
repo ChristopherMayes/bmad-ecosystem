@@ -1,0 +1,15 @@
+! Thin multipoles with a dipole part, with both settings of k0l_status.
+no_digested
+parameter[geometry] = open
+parameter[particle] = electron
+parameter[e_tot] = 20e6
+beginning[beta_a] = 5
+beginning[beta_b] = 5
+d: drift, l = 0.2
+m1: multipole, k0l = 1e-3, t0 = 0.3, k3l = 20, x_offset = 2e-4, k0l_status = bends_reference
+m2: multipole, k0l = 2e-3, k9l = 1e18, t9 = 0.05, k0l_status = straight_reference
+m3: multipole, k0l = -1e-3, k0sl = 5e-4, k2l = 1, k0l_status = bends_reference
+q1: quadrupole, l = 0.2, k1 = 3
+q2: quadrupole, l = 0.2, k1 = -3
+lat: line = (d, m1, d, q1, d, m2, d, q2, d, m3, d)
+use, lat
