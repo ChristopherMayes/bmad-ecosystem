@@ -65,26 +65,31 @@ when `global%bunch_engine` is not `standard`.
    (see `bmad/CMakeLists.txt`) and for `cdev/`, `--fmad=false` for CUDA, and `#pragma METAL fp contract(off)`
    for Metal, which must not be followed by the `math_mode(safe)` pragma. Without that the backends
    differ in the last bit and the `-twin` and `-one-thread` lines fail.
-5. **A device that fails is an error, never a result.** Every status that a
+5. **The particles of a thread stay in the memory near it.** On a computer with more than one memory
+   domain a page belongs to the domain of the core that writes it first. `st_put` fills the coordinates with
+   `schedule(static)`, and the particle loops of the kernels have `schedule(runtime)`, which `bunch_engine_track` sets to
+   static there and to guided elsewhere (`eng_loop_share`). A new loop over the particles does the same.
+   Neither changes a result: see the `loop_share-` lines of the test.
+6. **A device that fails is an error, never a result.** Every status that a
    device function returns goes through `dev_check`, which sets `st%fail`, and
    nothing that the function handed back is used after that.
    `bunch_engine_track` then returns an error with the bunch as it came. The
    `fail-` lines of the test make each function fail in turn; a new function
    of `eng_device_struct` needs its line there.
-6. **The particle loops have no branches.** They use `merge` under
+7. **The particle loops have no branches.** They use `merge` under
    `!$omp simd` so that they vectorize, and a lost particle is carried along
    with `al <= 0`. An `if` inside such a loop costs a factor of several.
    A short loop inside one needs `!GCC$ unroll` with its number of passes.
    Whether gfortran vectorizes a loop is not to be guessed: compile the file
    with `-fopt-info-vec-all` and look, on x86-64 and on a Mac.
-7. **One kernel source for both precisions.** The kind is `rp = RK`; write
+8. **One kernel source for both precisions.** The kind is `rp = RK`; write
    literals as `1.0_rp`. Small differences are computed as such
    (`sqrt_one`, `dbeta_rel`, ...), not as differences of large numbers: single
    precision depends on it.
-8. **Bmad style** everywhere that speed does not depend on it: one statement
+9. **Bmad style** everywhere that speed does not depend on it: one statement
    per line, the `!+ ... !-` header with Input and Output, two spaces of
    indentation.
-9. **Nothing private in this directory:** no local paths and no names of
+10. **Nothing private in this directory:** no local paths and no names of
    machines or of other projects.
 
 Kept in step by hand, so look at all of them when one changes:

@@ -57,6 +57,7 @@ is `track_bunch` with the engine called for each element
 | `-params` | the bunch parameters from the moments the engine returns against `calc_bunch_params`: centroid, sigma matrix, time, charge, extent | 0 |
 | `mode_short-...-mean`, `-rms` | kick of a pseudo-mode wake that decays within a bin of the engine's table, for a bunch without shot noise: difference of the mean kick, and rms difference, over the mean kick | 0 |
 | `csr_far-...` | CSR for a bunch that comes 10 microseconds early, against Bmad with the same bunch on time: as `-vec`, `-t` and `-state` above. Bmad's own CSR depends on this offset | 0 |
+| `loop_share-...` | each thread with its own particles against a free thread taking the next (`eng_loop_share`): particles and moments that differ in any bit, and 1 for an error or if the OpenMP schedule of the calling program is not set back | 0 |
 | `-by-bmad` | elements left to Bmad by the range call and by the hook | counts |
 | `-why-N` | an element left to Bmad and the reason | text |
 | `-csr-tables` | CSR kick tables made by the engine's source search, then those it left to Bmad's `csr_bin_kicks` for each of its five reasons (`csr_fall_name` in `bunch_engine_csr_mod.f90`) | counts |

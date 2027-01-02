@@ -53,6 +53,8 @@
 ! entry points and include it. Calls to the OpenMP library need #ifdef _OPENMP here and not "!$": the file is compiled
 ! with -fopenmp-simd, with which gfortran takes the "!$" lines also in a build without OpenMP.
 !
+! The loops over the particles have schedule(runtime), which bunch_engine_track sets: see eng_loop_share.
+!
 ! A short loop inside a particle loop has "!GCC$ unroll" with its number of passes. gfortran vectorizes the particle loop only
 ! when the short one is gone, and at -O2 it does not unroll that by itself.
 !
@@ -2793,7 +2795,7 @@ if (fused /= 0) then
     call ieee_get_underflow_mode (g0)
     call ieee_set_underflow_mode (.false.)
   endif
-  !$omp do schedule(guided)
+  !$omp do schedule(runtime)
   do ib = 1, nb
     do k = 1, ns
       call one(ib, n, v, al, s(k), naux, ax, seed, koff + k)
@@ -2877,7 +2879,7 @@ if (fz) then
   call ieee_get_underflow_mode (g0)
   call ieee_set_underflow_mode (.false.)
 endif
-!$omp do schedule(guided)
+!$omp do schedule(runtime)
 do ig = 1, ng
   k0 = 1
   do im = 1, nm + 1
@@ -3251,7 +3253,7 @@ zm = real(zmin, rp)
 iv = real(inv, rp)
 top = real(nb - 1, rp)
 cnt = 0
-!$omp parallel do schedule(guided) reduction(+:cnt) private(t, q, i, w, wt, ix, m, ip)
+!$omp parallel do schedule(runtime) reduction(+:cnt) private(t, q, i, w, wt, ix, m, ip)
 do i0 = 0, n - 1, nblk
   m = min(nblk, n - i0)
   !$omp simd private(t, q, i)
@@ -3301,7 +3303,7 @@ iv = real(inv, rp)
 h = real(pbs, rp)
 top = real(nb - pbs, rp)
 cnt = 0
-!$omp parallel do schedule(guided) reduction(+:cnt) private(u, t, w, ix, m, ip, i, j)
+!$omp parallel do schedule(runtime) reduction(+:cnt) private(u, t, w, ix, m, ip, i, j)
 do i0 = 0, n - 1, nblk
   m = min(nblk, n - i0)
   !$omp simd private(t)
@@ -3471,7 +3473,7 @@ it = 0
 it = omp_get_thread_num()
 #endif
 if (mode /= 2) hst(:,it) = 0
-!$omp do schedule(guided)
+!$omp do schedule(runtime)
 do i0 = 1, n, nblk
   i1 = min(i0 + nblk - 1, n)
   mb = i1 - i0 + 1

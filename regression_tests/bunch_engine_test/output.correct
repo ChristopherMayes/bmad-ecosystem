@@ -1587,5 +1587,9 @@
 "csr_far-cpu32-any-state" ABS 0      0      0      0      0      0
 "csr_far-cpu32-any-lost" ABS 0      0      0      0      0
 "csr_far-cpu32-any-by-bmad" ABS 0      0      0
+"loop_share-cpu64" ABS 0      0      0      0
+"loop_share-cpu64-any" ABS 0      0      0      0
+"loop_share-cpu32" ABS 0      0      0      0
+"loop_share-cpu32-any" ABS 0      0      0      0
 "refused" STR "spin tracking is on"
 "refused-untouched" STR "TT"

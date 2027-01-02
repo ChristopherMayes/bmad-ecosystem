@@ -226,28 +226,34 @@ type (eng_state_struct) st
 real(rp) v(:,:), al(:)
 integer ierr, i, j
 
+! Each thread writes its share of the particles, and so the memory for them is near it: see eng_loop_share.
+
 st%nk = 0
 st%rng_ok = .false.
 st%ah_ok = .false.
 select case (st%path)
 case (p_f64)
-  !$omp parallel do private(i)
+  !$omp parallel private(j)
   do j = 1, 6
+    !$omp do schedule(static)
     do i = 1, st%n
       st%v(i,j) = v(i,j)
     enddo
   enddo
+  !$omp end parallel
   !$omp parallel do
   do i = 1, st%n
     st%al(i) = al(i)
   enddo
 case (p_f32, p_d32)
-  !$omp parallel do private(i)
+  !$omp parallel private(j)
   do j = 1, 6
+    !$omp do schedule(static)
     do i = 1, st%n
       st%w(i,j) = real(v(i,j), c_float)
     enddo
   enddo
+  !$omp end parallel
   !$omp parallel do
   do i = 1, st%n
     st%a(i) = real(al(i), c_float)
@@ -281,12 +287,14 @@ integer ierr, i, j
 call st_flush (st)
 select case (st%path)
 case (p_f64)
-  !$omp parallel do private(i)
+  !$omp parallel private(j)
   do j = 1, 6
+    !$omp do schedule(static)
     do i = 1, st%n
       v(i,j) = st%v(i,j)
     enddo
   enddo
+  !$omp end parallel
   !$omp parallel do
   do i = 1, st%n
     al(i) = st%al(i)
@@ -295,12 +303,14 @@ case (p_f32, p_d32)
   ierr = 0
   if (st%path == p_d32) ierr = dev32%download (st%w, st%a)
   call dev_check (st, ierr, 'download')
-  !$omp parallel do private(i)
+  !$omp parallel private(j)
   do j = 1, 6
+    !$omp do schedule(static)
     do i = 1, st%n
       v(i,j) = st%w(i,j)
     enddo
   enddo
+  !$omp end parallel
   !$omp parallel do
   do i = 1, st%n
     al(i) = st%a(i)
@@ -1636,12 +1646,24 @@ if (st%path == p_f64 .or. st%path == p_d64) then
   if (allocated(st%f8)) then
     if (size(st%f8, 2) /= nc) deallocate (st%f8)
   endif
-  if (.not. allocated(st%f8)) allocate (st%f8(4,nc), source = 0.0_rp)
+  if (.not. allocated(st%f8)) then
+    allocate (st%f8(4,nc))
+    !$omp parallel do schedule(static)               ! not "source": one thread would write it all
+    do i = 1, nc
+      st%f8(:,i) = 0
+    enddo
+  endif
 else
   if (allocated(st%f4)) then
     if (size(st%f4, 2) /= nc) deallocate (st%f4)
   endif
-  if (.not. allocated(st%f4)) allocate (st%f4(4,nc), source = 0.0_c_float)
+  if (.not. allocated(st%f4)) then
+    allocate (st%f4(4,nc))
+    !$omp parallel do schedule(static)               ! not "source": one thread would write it all
+    do i = 1, nc
+      st%f4(:,i) = 0
+    enddo
+  endif
 endif
 if (fast_sc) then
   mb = 8 * ((nn(1) + 8) / 8)

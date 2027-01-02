@@ -27,7 +27,7 @@ program bunch_engine_test
 
 use beam_mod
 use bunch_engine_mod
-use bunch_engine_backend_mod, only: eng_use_avx2, eng_device_load, eng_device_struct, dev32, dev64
+use bunch_engine_backend_mod, only: eng_use_avx2, eng_loop_share, eng_device_load, eng_device_struct, dev32, dev64
 use open_spacecharge_mod, only: osc_saved_mesh_valid
 !$ use omp_lib
 
@@ -218,6 +218,10 @@ if (only == '' .or. only == 'mode_short') call test_mode_short ('mode_short')
 ! CSR for a bunch that is far from z = 0
 
 if (only == '' .or. only == 'csr_far') call test_csr_far ('chicane')
+
+! The two ways to share the particles among the threads
+
+if (only == '' .or. only == 'loop_share') call test_loop_share ('s2e')
 
 ! What cannot be done is refused with the bunch untouched
 
@@ -914,6 +918,51 @@ eng_use_avx2 = .true.
 if (gpu) call bunch_engine_close ()
 
 end subroutine test_csr_far
+
+!------------------------------------------------------------------------------------------------------------------
+!+
+! Subroutine test_loop_share (lat_file)
+!
+! On a computer with one memory domain a free thread takes the next particles, and on one with more each thread has its own. The
+! result must not depend on it. Written are the particles and the moments that differ in any bit, and 1 if the OpenMP
+! schedule of the calling program is another one after the call.
+!-
+
+subroutine test_loop_share (lat_file)
+
+character(*) lat_file
+real(rp), allocatable :: mom(:,:,:)
+integer ib, i, changed
+!$ integer (omp_sched_kind) sched
+!$ integer chunk
+
+!
+
+call setup (lat_file, 2000, 1e-9_rp, 1e-3_rp, 1e-3_rp, 1e-6_rp)
+allocate (mom(45,n_ele,2))
+
+do ib = 1, n_cpu
+  eng_use_avx2 = (index(backend_name(ib), 'any') == 0)
+  changed = 0
+  do i = 1, 2
+    eng_loop_share = i
+    bunch = bunch0
+    osc_saved_mesh_valid = .false.
+    !$ call omp_set_schedule (omp_sched_dynamic, 7)
+    call bunch_engine_track (lat, bunch, 0, n_ele, backend_id(ib), err, reason, centroid, mom = mom(:,:,i))
+    !$ call omp_get_schedule (sched, chunk)
+    !$ if (sched /= omp_sched_dynamic .or. chunk /= 7) changed = 1
+    if (err) changed = 1
+    if (i == 1) bunch_ref = bunch
+  enddo
+  call write_int ('loop_share-' // trim(backend_name(ib)), &
+                              [n_particle_diff(bunch, bunch_ref), n_mom_diff(mom(:,:,1), mom(:,:,2)), changed], .true.)
+enddo
+
+eng_loop_share = 0
+eng_use_avx2 = .true.
+
+end subroutine test_loop_share
 
 !------------------------------------------------------------------------------------------------------------------
 !+

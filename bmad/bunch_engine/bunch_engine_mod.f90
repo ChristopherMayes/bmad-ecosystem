@@ -21,6 +21,7 @@
 !-
 module bunch_engine_mod
 use bunch_engine_coll_mod
+!$ use omp_lib
 implicit none
 private
 public :: bunch_engine_track, bunch_engine_params, bunch_engine_hook_on, bunch_engine_hook_off, bunch_engine_close, &
@@ -118,6 +119,8 @@ real(rp) q1, p0c1, t_ref1, xa, ya, t_c, sum_t, sum_d, q_min, q_max, q_sum, s1, s
 real(rp), allocatable :: term(:,:), mom_pl(:,:)
 real(rp) ds_comb, s_comb, ran
 integer n, i, ie, k, ka, kb, nbin, ix_first, bad, n_live, seed
+!$ integer (omp_sched_kind) sched
+!$ integer chunk
 real(rp) mesh_min(3), mesh_max(3)
 logical ok, need_cen, clock, mesh_valid, new_track
 real(rp), parameter :: max_weight = 64          ! the deposits count in 2^-24 of weight 1 and take up to 2^30 per particle
@@ -336,10 +339,18 @@ st%n_green = 0
 mesh_min = osc_saved_mesh_min
 mesh_max = osc_saved_mesh_max
 mesh_valid = osc_saved_mesh_valid
+! How the kernels share the particles among the threads. The schedule of the calling program is set back after that.
+!$ call omp_get_schedule (sched, chunk)
+!$ if (eng_loop_share == 1 .or. (eng_loop_share /= 2 .and. eng_many_memories())) then
+!$   call omp_set_schedule (omp_sched_static, 0)
+!$ else
+!$   call omp_set_schedule (omp_sched_guided, 0)
+!$ endif
 call st_put (st, v, al)
 allocate (mom_pl(45, line%n_place))
 call eng_run (st, lat, line, cen, bunch, ka, kb, mom_pl)
 if (st%fail == '') call st_get (st, v, al)
+!$ call omp_set_schedule (sched, chunk)
 if (st%fail /= '') then           ! without host elements all is as it was, and Bmad can take over
   reason = st%fail
   err = .true.

@@ -32,6 +32,10 @@ integer, parameter :: eng_interface_version = 3        ! Changes with the functi
 
 logical, save :: eng_use_avx2 = .true.                 ! False: always use the kernels for any CPU. Set before tracking.
 logical, save :: eng_avx2_on = .false.                 ! Which ones are in use.
+integer, save :: eng_loop_share = 0                    ! How the threads share the particles on the CPU. 1: each thread has its
+                                                       !   own ones, which are in the memory near it. 2: a thread that is free
+                                                       !   takes the next, for cores that are not equally fast.
+                                                       !   0: 1 if the computer has more than one memory domain (NUMA), else 2.
 character(40), save :: eng_device_name = ''            ! Device library to load: see above. Blank: the one of the platform.
 
 ! ---- CPU kernels: bunch_engine_kern.inc and bunch_engine_sc.inc
@@ -316,6 +320,43 @@ endif
 yes = has
 
 end function cpu_has_avx2
+
+!-----------------------------------------------------------------------------------------------------------------
+!-----------------------------------------------------------------------------------------------------------------
+!-----------------------------------------------------------------------------------------------------------------
+!+
+! Function eng_many_memories () result (yes)
+!
+! Whether the cores of this computer are in more than one memory domain (NUMA). Asks Linux, which has the numbers
+! of the domains with cores in a file, EG: 0-7. On another system the answer is no.
+!
+! Output:
+!   yes   -- logical: Are they?
+!-
+
+function eng_many_memories () result (yes)
+
+integer iu, ios
+logical yes
+logical, save :: known = .false., many = .false.
+character(200) line
+
+!
+
+if (.not. known) then
+  iu = lunget()
+  open (iu, file = '/sys/devices/system/node/has_cpu', status = 'old', action = 'read', iostat = ios)
+  if (ios == 0) then
+    read (iu, '(a)', iostat = ios) line
+    if (ios == 0) many = (scan(line, ',-') /= 0)
+    close (iu)
+  endif
+  known = .true.
+endif
+
+yes = many
+
+end function eng_many_memories
 
 !-----------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------
