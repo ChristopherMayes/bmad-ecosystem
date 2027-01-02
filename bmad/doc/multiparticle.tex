@@ -517,7 +517,8 @@ particles deposited on a 3D grid using an integrated Green function method for t
 
 \begin{enumerate}
 \item Deposit weighted charged particles on a 3D rectangular grid.
-\item Calculate the space charge fields on this grid by FFT convolution. 
+\item Calculate the potential in the rest frame of the bunch on this grid by FFT convolution with the
+integrated Green function, and the space charge fields from the potential by differences of fourth order.
 \item Interpolate the field to an arbitrary point within its domain.
 \end{enumerate}
 
