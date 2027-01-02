@@ -10,6 +10,10 @@ Types of entries:
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+- 2027-01-01 Fixed: With `space_charge_method = fft_3d`, the energy at the exit of an element was used for all of the space charge
+  kicks in the element. In an accelerating cavity the transverse kicks were too weak. The energy is now that of the bunch at
+  each kick. Issue #2383.
+
 - 2027-01-01 Fixed: The `1_dim` CSR calculation now ignores the orbit discontinuity of a zero length element like a `gkicker`.
   Before, this was treated as motion of the beam. Also fixed: The orbit discontinuities of several `match`
   elements are added together, a `match` element near the beginning of the lattice is handled correctly, and the orbit at
