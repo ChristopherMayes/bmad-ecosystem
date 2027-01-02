@@ -41,11 +41,11 @@ extern "C" int FN(mean_range)(double mr2, double *out) {
   CK(cudaGetLastError());
   k_mean2<<<1, 256>>>(N, dpart, dmr);
   CK(cudaGetLastError());
-  k_range3<<<GRID(N)>>>(N, dv, dal, (REAL)mr2, dmr, dpart + 2 * nblk);
+  k_range3<<<GRID(N)>>>(N, dv, dal, (REAL)mr2, dmr, dpart + 3 * nblk);
   CK(cudaGetLastError());
-  k_range3b<<<1, 256>>>(N, dpart + 2 * nblk, dmr);
+  k_range3b<<<1, 256>>>(N, dpart + 3 * nblk, dmr);
   CK(cudaGetLastError());
-  CK(cudaMemcpy(out, dmr, 8 * sizeof(double), cudaMemcpyDeviceToHost));
+  CK(cudaMemcpy(out, dmr, 9 * sizeof(double), cudaMemcpyDeviceToHost));
   return 0;
 }
 static int mesh3(const double *mn, const double *inv, const int *nn, M3D *g) {

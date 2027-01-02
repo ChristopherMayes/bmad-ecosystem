@@ -108,48 +108,55 @@ __global__ void k_dept_r(int n, const REAL *z, const REAL *al, const RANGE_OUT *
 }
 
 // mean_range: the mean of eng_zpos in mode 1 and the range of x, y and eng_zpos in mode 2 about it, without the host in between.
-// k_mean: of what k_mom makes in mode 1 about 0, the sum of eng_zpos and the number of particles of each block.
+// k_mean: of what k_mom makes in mode 1 about 0, the sum of eng_zpos, the number of particles and the sum of pz of each block.
 __global__ void k_mean(int n, const REAL *v, const REAL *al, REAL mr2, REAL *part) {
-  __shared__ REAL s1[256], cn[256];
+  __shared__ REAL s1[256], cn[256], sp[256];
   int t = threadIdx.x, i = blockIdx.x * 256 + t;
   size_t m = n;
   if (i < n && al[i] > F(0.0)) {
     s1[t] = eng_zpos(v[4 * m + i], v[5 * m + i], 1, mr2, F(0.0));
     cn[t] = F(1.0);
+    sp[t] = v[5 * m + i];
   } else {
     s1[t] = F(0.0);
     cn[t] = F(0.0);
+    sp[t] = F(0.0);
   }
   __syncthreads();
   for (int s = 128; s > 0; s >>= 1) {
     if (t < s) {
       s1[t] = s1[t] + s1[t + s];
       cn[t] = cn[t] + cn[t + s];
+      sp[t] = sp[t] + sp[t + s];
     }
     __syncthreads();
   }
   if (t == 0) {
-    part[2 * (size_t)blockIdx.x] = s1[0];
-    part[2 * (size_t)blockIdx.x + 1] = cn[0];
+    part[3 * (size_t)blockIdx.x] = s1[0];
+    part[3 * (size_t)blockIdx.x + 1] = cn[0];
+    part[3 * (size_t)blockIdx.x + 2] = sp[0];
   }
 }
-// The mean depends on the order of the sum, so one thread adds the blocks in double and in order, as the host does. A lone thread
-// is slow at reading the memory of the device: the 256 threads of the block bring the numbers in, 4096 at a time.
+// The means depend on the order of the sum, so one thread adds the blocks in double and in order, as the host does. A lone thread
+// is slow at reading the memory of the device: the 256 threads of the block bring the numbers in, 2048 blocks at a time.
 __global__ void k_mean2(int n, const REAL *part, double *o) {
-  __shared__ double sh[4096], cs[256];
+  __shared__ double sh[2048], sp[2048], cs[256];
   int t = threadIdx.x;
   size_t nblk = ((size_t)n + 255) / 256;
-  double sum = 0, cnt = 0;
-  for (size_t b0 = 0; b0 < nblk; b0 += 4096) {
-    size_t m = nblk - b0 < 4096 ? nblk - b0 : 4096;
+  double sum = 0, sum_pz = 0, cnt = 0;
+  for (size_t b0 = 0; b0 < nblk; b0 += 2048) {
+    size_t m = nblk - b0 < 2048 ? nblk - b0 : 2048;
     for (size_t j = t; j < m; j += 256) {
-      sh[j] = part[2 * (b0 + j)];
-      cnt += part[2 * (b0 + j) + 1];
+      sh[j] = part[3 * (b0 + j)];
+      cnt += part[3 * (b0 + j) + 1];
+      sp[j] = part[3 * (b0 + j) + 2];
     }
     __syncthreads();
     if (t == 0)
-      for (size_t j = 0; j < m; j++)
+      for (size_t j = 0; j < m; j++) {
         sum += sh[j];
+        sum_pz += sp[j];
+      }
     __syncthreads();
   }
   cs[t] = cnt;
@@ -161,6 +168,7 @@ __global__ void k_mean2(int n, const REAL *part, double *o) {
   if (t != 0) return;
   o[0] = cs[0];
   o[1] = sum / cs[0];
+  o[8] = sum_pz / cs[0];
 }
 // Of what k_mom makes in mode 2 with the mean that k_mean2 left in o, the range of x, y and eng_zpos of each block.
 __global__ void k_range3(int n, const REAL *v, const REAL *al, REAL mr2, const double *o, REAL *part) {

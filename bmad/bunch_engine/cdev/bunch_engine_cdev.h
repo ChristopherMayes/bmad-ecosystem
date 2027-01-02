@@ -273,6 +273,7 @@ int FN(mean_range)(double mr2, double *out) {
   FN(moments)(ref, 1, mr2, 0, m);
   out[0] = m[0];
   out[1] = m[17] / m[0];
+  out[8] = m[18] / m[0];
   FN(moments)(ref, 2, mr2, out[1], m);
   for (int k = 0; k < 3; k++) {
     out[2 + k] = m[1 + 2 * k];

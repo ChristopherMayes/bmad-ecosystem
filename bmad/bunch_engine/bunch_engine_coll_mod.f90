@@ -45,9 +45,9 @@ type eng_state_struct
   real(rp) :: g_delta(3) = 0, g_gamma = 0   ! geometry of the Green functions now on the device
   integer :: g_nn(3) = 0, n_green = 0
   ! CPU paths: a kick that waits for the next pass over the bunch, and the range of z after the last pass
-  ! (nk = -1: the 3D space-charge kick) and, for mr2e >= 0, the sum of z / beta.
+  ! (nk = -1: the 3D space-charge kick) and, for mr2e >= 0, the sums of z / beta and of pz.
   integer :: nk = 0, k_nn(3) = 0
-  real(rp) :: k_zmin = 0, k_inv = 0, k_mr2 = 0, rng(4) = 0, mr2e = -1, rng_mr2 = -1, k_mn(3) = 0, k_inv3(3) = 0, k_dct = 0, &
+  real(rp) :: k_zmin = 0, k_inv = 0, k_mr2 = 0, rng(5) = 0, mr2e = -1, rng_mr2 = -1, k_mn(3) = 0, k_inv3(3) = 0, k_dct = 0, &
           k_g2i = 0
   real(rp), allocatable :: f8(:,:)          ! kick field on the mesh, (1:3, node), and the Green functions behind it
   real(c_float), allocatable :: f4(:,:), g4(:,:,:,:)
@@ -516,16 +516,16 @@ end function z_range
 !-----------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------
 !+
-! Subroutine zb_mean (st, mr2, na, ave)
+! Subroutine zb_mean (st, mr2, na, ave, pz)
 !
-! The mean of z / beta, and the number of live particles.
+! The mean of z / beta and that of pz, and the number of live particles.
 !-
 
-subroutine zb_mean (st, mr2, na, ave)
+subroutine zb_mean (st, mr2, na, ave, pz)
 
 type (eng_state_struct) st
 type (tslice) s(1)
-real(rp) mr2, na, ave, out(25), x(8), m(45,0)
+real(rp) mr2, na, ave, pz, out(25), x(8), m(45,0)
 integer km(0)
 
 if (on_cpu(st)) then
@@ -535,13 +535,16 @@ if (on_cpu(st)) then
   st%mr2e = -1
   na = st%rng(1)
   ave = st%rng(4) / na
+  pz = st%rng(5) / na
 else
   call st_mom (st, 1, mr2, 0.0_rp, out)
   na = 0
   ave = 0
+  pz = 0
   if (st%fail /= '') return
   na = out(1)
   ave = out(18) / out(1)
+  pz = out(19) / out(1)
 endif
 
 end subroutine zb_mean
@@ -550,16 +553,16 @@ end subroutine zb_mean
 !-----------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------
 !+
-! Subroutine mean_range (st, mr2, na, ave, rg, ok)
+! Subroutine mean_range (st, mr2, na, ave, pz, rg, ok)
 !
 ! What zb_mean gives, and st_dep3 with mode 2 then, from a device that takes both in one go, so that the host waits once and
 ! not twice. ok = False: this is not such a device.
 !-
 
-subroutine mean_range (st, mr2, na, ave, rg, ok)
+subroutine mean_range (st, mr2, na, ave, pz, rg, ok)
 
 type (eng_state_struct) st
-real(rp) mr2, na, ave, rg(6), out(8)
+real(rp) mr2, na, ave, pz, rg(6), out(9)
 integer ierr
 logical ok
 
@@ -578,6 +581,7 @@ if (ierr /= 0) out = 0
 na = out(1)
 ave = out(2)
 rg = out(3:8)
+pz = out(9)
 
 end subroutine mean_range
 
@@ -931,7 +935,7 @@ line_loop: do
     if (nm > 0) ref(5) = eng_z_off / sqrt(1 + mr2(1))
     if (nm > 0 .and. ip > 1 .and. .not. later) ref(1:7) = [mom(2:7,ip-1), mom(29,ip-1)]
     ref(8) = eng_z_off
-    st%mr2e = -1                           ! a space-charge step without CSR is next: it needs the mean of z / beta
+    st%mr2e = -1                           ! a space-charge step without CSR is next: it needs the means of z / beta and pz
     if (j < line%ns .and. line%s(min(j+1, line%ns))%kind == k_csr) then
       associate (sl => line%s(j+1))
         associate (e => lat%branch(0)%ele(nint(sl%c(1))))
@@ -1513,7 +1517,7 @@ type (eng_state_struct) st
 type (csr_struct), target :: csr
 type (mesh3d_struct), pointer :: m
 integer(c_int64_t), allocatable :: cnt(:)
-real(rp) p0c, mr2, na, dct_ave, rg(6), mn(3), mx(3), delta(3), t0, gf, sf, scale
+real(rp) p0c, mr2, na, dct_ave, pz_ave, rg(6), mn(3), mx(3), delta(3), t0, gf, sf, scale
 real(rp), parameter :: fpei = 1 / (fourpi * eps_0_vac)
 integer nn(3), nc, ierr, i, mb
 logical resized, done, dev_green, raw_green, have_rg
@@ -1523,10 +1527,11 @@ nn = m%nhi - m%nlo + 1
 nc = product(nn)
 allocate (cnt(nc))
 t0 = tick(st)
-call mean_range (st, mr2, na, dct_ave, rg, have_rg)
-if (.not. have_rg) call zb_mean (st, mr2, na, dct_ave)
+call mean_range (st, mr2, na, dct_ave, pz_ave, rg, have_rg)
+if (.not. have_rg) call zb_mean (st, mr2, na, dct_ave, pz_ave)
 st%t(t_reduce) = st%t(t_reduce) + tick(st) - t0
 if (st%fail /= '') return
+m%gamma = sc_mesh_gamma ((1 + pz_ave) * p0c, csr%species)        ! As apply_fft_3d_kicks has it: the energy at this kick
 
 ! The mesh bounds, as deposit_particles sets them, and with the bounds that Bmad keeps from its last mesh
 ! (osc_saved_mesh_min, ... of open_spacecharge_mod): an element that is left to Bmad between two that are tracked
@@ -1787,7 +1792,6 @@ type (eng_state_struct), target :: st
 type (branch_struct), target :: branch
 type (ele_struct), target :: ele
 type (coord_struct), target :: centroid(0:)
-type (coord_struct), pointer :: c0
 type (csr_struct), pointer :: csr
 integer n_step, n
 logical err_flag
@@ -1796,11 +1800,7 @@ character(*), parameter :: r_name = 'csr_setup'
 csr => st%csr
 st%skip = .false.
 csr%kick_ele => ele
-if (ele%space_charge_method == fft_3d$) then
-  c0 => centroid(ele%ix_ele)
-  call convert_pc_to ((1+c0%vec(6)) * c0%p0c, c0%species, gamma = csr%mesh3d%gamma)
-  csr%mesh3d%nhi = space_charge_com%space_charge_mesh_size
-endif
+if (ele%space_charge_method == fft_3d$) csr%mesh3d%nhi = space_charge_com%space_charge_mesh_size
 if (centroid(ele%ix_ele)%state /= alive$) then
   st%fail = 'Centroid lost at ' // trim(ele%name)
   return

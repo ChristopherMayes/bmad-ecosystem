@@ -28,7 +28,7 @@ use bunch_engine_sc32_avx2_mod
 #endif
 implicit none
 
-integer, parameter :: eng_interface_version = 3        ! Changes with the functions below or with tslice.
+integer, parameter :: eng_interface_version = 4        ! Changes with the functions below or with tslice.
 
 logical, save :: eng_use_avx2 = .true.                 ! False: always use the kernels for any CPU. Set before tracking.
 logical, save :: eng_avx2_on = .false.                 ! Which ones are in use.
@@ -114,11 +114,12 @@ abstract interface
     integer(c_int) ierr
   end function
   ! For the mesh of the 3D space charge: the number n of live particles, the mean of eng_zpos in mode 1, and the range of x, y
-  ! and eng_zpos in mode 2 about that mean: out = n, mean, lo(3), hi(3). What two calls of moments give, in one go.
+  ! and eng_zpos in mode 2 about that mean, and the mean of pz: out = n, mean, lo(3), hi(3), mean of pz. What two calls of moments
+  ! give, in one go.
   function engd_mean_range_def (mr2, out) bind(c) result (ierr)
     import
     real(c_double), value :: mr2
-    real(c_double) out(8)
+    real(c_double) out(9)
     integer(c_int) ierr
   end function
   function engd_kick_def (zmin, inv, nb, tab, mr2) bind(c) result (ierr)

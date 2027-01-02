@@ -1188,6 +1188,32 @@
 "sc_w-hook-lost" ABS 0      0      0      0      0
 "sc_w-by-bmad" ABS 0      0      0
 "sc_w-alive" ABS 0    200
+"sc_cav-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu64-state" ABS 0      0      0      0      0      0
+"sc_cav-cpu64-lost" ABS 0      0      0      0      0
+"sc_cav-one-thread" ABS 0      0
+"sc_cav-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu64-any-state" ABS 0      0      0      0      0      0
+"sc_cav-cpu64-any-lost" ABS 0      0      0      0      0
+"sc_cav-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu32-state" ABS 0      0      0      0      0      0
+"sc_cav-cpu32-lost" ABS 0      0      0      0      0
+"sc_cav-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-cpu32-any-state" ABS 0      0      0      0      0      0
+"sc_cav-cpu32-any-lost" ABS 0      0      0      0      0
+"sc_cav-cdev64-twin" ABS 0      0      0
+"sc_cav-cdev32-twin" ABS 0      0      0
+"sc_cav-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"sc_cav-hook-state" ABS 0      0      0      0      0      0
+"sc_cav-hook-lost" ABS 0      0      0      0      0
+"sc_cav-by-bmad" ABS 0      0      0
+"sc_cav-alive" ABS 0    200
 "linac_wake-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
 "linac_wake-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
 "linac_wake-cpu64-state" ABS 0      0      0      0      0      0

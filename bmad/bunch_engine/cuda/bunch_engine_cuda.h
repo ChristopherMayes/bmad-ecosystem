@@ -283,7 +283,7 @@ extern "C" int FN(init)(int n, int nbin, char *reason, int reason_len) {
   CK(cudaMalloc(&dpart, 25 * ((m + 255) / 256) * sizeof(REAL)));
   CK(cudaMalloc(&drng, ((m + 255) / 256) * sizeof(RNG)));
   CK(cudaMalloc(&dro, sizeof(RANGE_OUT)));
-  CK(cudaMalloc(&dmr, 8 * sizeof(double)));
+  CK(cudaMalloc(&dmr, 9 * sizeof(double)));
   return 0;
 }
 // The slice list and its auxiliary constants (Gaussian table, radiation maps), converted to REAL here.

@@ -6,5 +6,5 @@
 
 /* Must equal eng_interface_version in bunch_engine_backend_mod.f90. */
 int engd_version(void) {
-  return 3;
+  return 4;
 }

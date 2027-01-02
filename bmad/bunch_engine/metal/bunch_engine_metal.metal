@@ -247,19 +247,20 @@ kernel void k_sum(device uint *acc [[buffer(0)]], device ulong *sum [[buffer(1)]
   sum[b] = t;
 }
 
-/* The mean of eng_zpos in mode 1, and the range of x, y and eng_zpos in mode 2 about it: see engd32_mean_range in
- * bunch_engine_metal.m. The sums of 256 particles by pairwise halving are those that MOM of bunch_engine_kern.inc takes. */
+/* The mean of eng_zpos in mode 1, the sums for that of pz, and the range of x, y and eng_zpos in mode 2 about the first: see
+ * engd32_mean_range in bunch_engine_metal.m. The sums of 256 particles by pairwise halving are those that MOM of bunch_engine_kern.inc takes. */
 struct MEAN_ARG { /* the same in bunch_engine_metal.m */
   float mr2;
   int n;
 };
-kernel void k_mean(const device float *v [[buffer(0)]], const device float *al [[buffer(1)]], device float2 *part [[buffer(2)]],
+kernel void k_mean(const device float *v [[buffer(0)]], const device float *al [[buffer(1)]], device float4 *part [[buffer(2)]],
                    constant MEAN_ARG &g [[buffer(3)]], uint t [[thread_position_in_threadgroup]],
                    uint ig [[threadgroup_position_in_grid]]) {
-  threadgroup float2 s1[256]; /* sum and count */
+  threadgroup float4 s1[256]; /* sum, count, sum of pz */
   size_t m = g.n, i = 256 * (size_t)ig + t;
-  s1[t] = float2(F(0.0));
-  if (i < m && al[i] > F(0.0)) s1[t] = float2(eng_zpos(v[4 * m + i], v[5 * m + i], 1, g.mr2, F(0.0)), F(1.0));
+  s1[t] = float4(F(0.0));
+  if (i < m && al[i] > F(0.0))
+    s1[t] = float4(eng_zpos(v[4 * m + i], v[5 * m + i], 1, g.mr2, F(0.0)), F(1.0), v[5 * m + i], F(0.0));
   threadgroup_barrier(mem_flags::mem_threadgroup);
   for (uint s = 128; s > 0; s >>= 1) {
     if (t < s) s1[t] = s1[t] + s1[t + s];
@@ -268,7 +269,7 @@ kernel void k_mean(const device float *v [[buffer(0)]], const device float *al [
   if (t == 0) part[ig] = s1[0];
 }
 /* The mean from these sums, with numbers in two parts. One group of 256 threads. */
-kernel void k_mean2(const device float2 *part [[buffer(0)]], device float &mean [[buffer(1)]], constant MEAN_ARG &g [[buffer(2)]],
+kernel void k_mean2(const device float4 *part [[buffer(0)]], device float &mean [[buffer(1)]], constant MEAN_ARG &g [[buffer(2)]],
                     uint t [[thread_position_in_threadgroup]]) {
   threadgroup float2 r[256];
   threadgroup uint n[256];

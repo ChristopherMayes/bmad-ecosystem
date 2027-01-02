@@ -250,7 +250,7 @@ static void copy_all(id<MTLBlitCommandEncoder> en, id<MTLBuffer> a, id<MTLBuffer
 }
 
 API int engd_version(void) { /* must equal eng_interface_version in bunch_engine_backend_mod.f90 */
-  return 3;
+  return 4;
 }
 
 API void engd32_sync(void) {
@@ -286,7 +286,7 @@ API int engd32_init(int n, int nbin, char *reason, int reason_len) {
     btab = new_buffer((size_t)nbin * sizeof(REAL));
     bacc = new_buffer(2 * (size_t)nbin * N_COPY * sizeof(unsigned)); /* new buffers are 0 */
     bsum = new_buffer((size_t)nbin * sizeof(long long));
-    bsum1 = new_buffer(2 * (((size_t)n + 255) / 256) * sizeof(REAL));
+    bsum1 = new_buffer(4 * (((size_t)n + 255) / 256) * sizeof(REAL));
     bmean = new_buffer(sizeof(REAL));
     brng3 = new_buffer(6 * (((size_t)n + 1023) / 1024) * sizeof(REAL));
     brng = new_buffer(5 * (((size_t)n + 1023) / 1024) * sizeof(unsigned));
@@ -489,7 +489,7 @@ API int engd32_mean_range(double mr2, double *out) {
   size_t nb = ((size_t)N + 255) / 256, nr = ((size_t)N + 1023) / 1024;
   const MTLSize one = MTLSizeMake(1, 1, 1), group = MTLSizeMake(256, 1, 1);
   MEAN_ARG a = {(REAL)mr2, N};
-  double n = 0, sum = 0;
+  double n = 0, sum = 0, sum_pz = 0;
   if (N < 1) return enghost32_mean_range(mr2, out);
   @autoreleasepool {
     id<MTLComputeCommandEncoder> en = begin(p_mean);
@@ -516,11 +516,13 @@ API int engd32_mean_range(double mr2, double *out) {
   if (wait_gpu()) return 1;
   const REAL *p = (const REAL *)bsum1.contents, *r = (const REAL *)brng3.contents;
   for (size_t b = 0; b < nb; b++) {
-    sum += p[2 * b];
-    n += p[2 * b + 1];
+    sum += p[4 * b];
+    n += p[4 * b + 1];
+    sum_pz += p[4 * b + 2];
   }
   out[0] = n;
   out[1] = sum / n;
+  out[8] = sum_pz / n;
   if ((REAL)out[1] != *(const REAL *)bmean.contents) return enghost32_mean_range(mr2, out);
   for (int k = 0; k < 3; k++) {
     out[2 + k] = DBL_MAX;

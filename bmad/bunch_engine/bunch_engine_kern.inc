@@ -2837,7 +2837,7 @@ end subroutine TRK
 !   out(:,i): the moment sums (sig_piece) after slice km(i), with mr2(i), about ref. km ascends from 0, 0 being
 !   right after the kick;
 !   rng: live particles and the smallest and largest z at the end, for the mesh of the next step, and for mr2e >= 0 the sum of
-!     z / beta, the same number as MOM gives in mode 1.
+!     z / beta and that of pz, the same numbers as MOM gives in mode 1.
 !-
 
 subroutine TRKS (n, v, al, nk, zmin, inv, tab, mr2k, mn3, inv3, nn3, dct3, g2i, fld, ns, s, naux, ax, seed, koff, nm, km, mr2, &
@@ -2854,10 +2854,10 @@ type (tslice), intent(in) :: s(ns)
 real(rp), intent(in) :: ax(naux)
 integer(c_int), intent(in) :: km(nm)
 real(c_double), intent(in) :: mr2(nm), ref(8)
-real(c_double), intent(out) :: out(45, nm), rng(4)
+real(c_double), intent(out) :: out(45, nm), rng(5)
 real(c_double), allocatable :: part(:,:,:)
 real(rp) tb(max(nk,1)), zm, iv, m2, lo, hi, me
-real(rp) zb((n + nl - 1) / nl)
+real(rp) zb(2, (n + nl - 1) / nl)
 integer ig, ng, nr, ib, k, im, k0, k1, kb, i0, i1, na
 logical fz, g0
 
@@ -2898,7 +2898,7 @@ do ig = 1, ng
       if (im > nm) call range_blk (i1 - i0 + 1, v(i0:i1,5), al(i0:i1), na, lo, hi)
       if (im > nm .and. mr2e >= 0) then
         do k = i0, i1, nl
-          call zb_piece (min(nl, i1 - k + 1), v(k:,5), v(k:,6), al(k:), me, zb((k-1)/nl+1))
+          call zb_piece (min(nl, i1 - k + 1), v(k:,5), v(k:,6), al(k:), me, zb(:, (k-1)/nl+1))
         enddo
       endif
     enddo
@@ -2913,10 +2913,10 @@ if (fz) call ieee_set_underflow_mode (g0)
 do im = 1, nm
   call sig_add (ng, part(:,im,:), out(:,im))
 enddo
-rng = [real(na, c_double), real(lo, c_double), real(hi, c_double), 0._c_double]
+rng = [real(na, c_double), real(lo, c_double), real(hi, c_double), 0._c_double, 0._c_double]
 if (mr2e >= 0) then
-  do k = 1, size(zb)
-    rng(4) = rng(4) + zb(k)
+  do k = 1, size(zb, 2)
+    rng(4:5) = rng(4:5) + zb(:,k)
   enddo
 endif
 
@@ -2928,28 +2928,31 @@ end subroutine TRKS
 !+
 ! Subroutine zb_piece (m, z, pz, a, m2, r)
 !
-! The sum of z / beta over up to 256 particles, pairwise as in MOM.
+! The sums of z / beta and of pz over up to 256 particles, pairwise as in MOM.
 !-
 
 subroutine zb_piece (m, z, pz, a, m2, r)
 
 integer, intent(in) :: m
 real(rp), intent(in) :: z(m), pz(m), a(m), m2
-real(rp), intent(out) :: r
-real(rp) s(nl)
+real(rp), intent(out) :: r(2)
+real(rp) s(nl), q(nl)
 integer h
 
 s(m+1:) = 0
+q(m+1:) = 0
 !$omp simd
 do h = 1, m
   s(h) = merge(zpos(z(h), pz(h), 1, m2, 0._rp), 0._rp, a(h) > 0)
+  q(h) = merge(pz(h), 0._rp, a(h) > 0)
 enddo
 h = nl / 2
 do while (h > 0)
   s(1:h) = s(1:h) + s(h+1:2*h)
+  q(1:h) = q(1:h) + q(h+1:2*h)
   h = h / 2
 enddo
-r = s(1)
+r = [s(1), q(1)]
 
 end subroutine zb_piece
 

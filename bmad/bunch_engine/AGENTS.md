@@ -120,6 +120,10 @@ Kept in step by hand, so look at all of them when one changes:
   `eng_compile` has too, and by `save_a_bunch_step`, whose rule is in
   `comb_point`. One difference is on purpose: where the spacing divides the
   length of an element, Bmad leaves out points by round-off, the engine does not.
+- The energy that the 3D space charge is calculated with: the mean momentum of
+  the live particles at each kick, by Bmad's `sc_mesh_gamma`, which rounds the
+  gamma so that the Green function can be used again. Every backend gives the
+  mean of pz with that of z / beta. `sc_cav` of the test is for this.
 - The bounds of the space charge mesh that Bmad keeps for its next mesh
   (`osc_saved_mesh_min`, ... of `open_spacecharge_mod`) are used by the engine
   too, not copied. An element left to Bmad inside a section with space charge
