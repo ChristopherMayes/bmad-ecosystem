@@ -580,6 +580,58 @@
 "rk_cav-hook-lost" ABS 0      0      0      0      0
 "rk_cav-by-bmad" ABS 0      0      0
 "rk_cav-alive" ABS 0    400
+"rk_tight-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu64-state" ABS 0      0      0      0      0      0
+"rk_tight-cpu64-lost" ABS 0      0      0      0      0
+"rk_tight-one-thread" ABS 0      0
+"rk_tight-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_tight-cpu64-any-lost" ABS 0      0      0      0      0
+"rk_tight-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu32-state" ABS 0      0      0      0      0      0
+"rk_tight-cpu32-lost" ABS 0      0      0      0      0
+"rk_tight-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_tight-cpu32-any-lost" ABS 0      0      0      0      0
+"rk_tight-cdev64-twin" ABS 0      0      0
+"rk_tight-cdev32-twin" ABS 0      0      0
+"rk_tight-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_tight-hook-state" ABS 0      0      0      0      0      0
+"rk_tight-hook-lost" ABS 0      0      0      0      0
+"rk_tight-by-bmad" ABS 0      0      0
+"rk_tight-alive" ABS 0    400
+"rk_xband-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu64-state" ABS 0      0      0      0      0      0
+"rk_xband-cpu64-lost" ABS 0      0      0      0      0
+"rk_xband-one-thread" ABS 0      0
+"rk_xband-params" ABS 1.0E-05   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu64-any-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu64-any-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu64-any-state" ABS 0      0      0      0      0      0
+"rk_xband-cpu64-any-lost" ABS 0      0      0      0      0
+"rk_xband-cpu32-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu32-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu32-state" ABS 0      0      0      0      0      0
+"rk_xband-cpu32-lost" ABS 0      0      0      0      0
+"rk_xband-cpu32-any-vec" ABS 1.0E-02   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu32-any-t" ABS 1.0E-03   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-cpu32-any-state" ABS 0      0      0      0      0      0
+"rk_xband-cpu32-any-lost" ABS 0      0      0      0      0
+"rk_xband-cdev64-twin" ABS 0      0      0
+"rk_xband-cdev32-twin" ABS 0      0      0
+"rk_xband-hook-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-hook-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
+"rk_xband-hook-state" ABS 0      0      0      0      0      0
+"rk_xband-hook-lost" ABS 0      0      0      0      0
+"rk_xband-by-bmad" ABS 0      0      0
+"rk_xband-alive" ABS 0    400
 "gg-cpu64-vec" ABS 1.0E-06   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00   0.00E+00
 "gg-cpu64-t" ABS 1.0E-07   0.00E+00   0.00E+00   0.00E+00
 "gg-cpu64-state" ABS 0      0      0      0      0      0

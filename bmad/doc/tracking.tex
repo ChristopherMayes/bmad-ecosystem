@@ -908,7 +908,9 @@ most simulations of a linac or a transport line, where the statistical noise of 
 a consumer GPU useful, since these are many times slower in double precision. Three things to know: The precision is relative to the
 size of the orbit and not to the size of the beam, so a beam far from the reference orbit loses digits. Runge-Kutta tracking through a
 cavity is the least accurate case, with errors of up to 5e-4 of the energy spread. And adaptive Runge-Kutta steps use a relative tolerance
-of no less than about 1e-6. It is good practice to compare a single precision run with one in double precision on the CPU before
+of no less than about 1e-6 and an absolute one of no less than about 1e-10, whatever \vn{rel_tol_adaptive_tracking} and
+\vn{abs_tol_adaptive_tracking} are, and a step of less than 5e-4 of the length of the element, or 0.5 mm, is not made shorter
+to meet them. It is good practice to compare a single precision run with one in double precision on the CPU before
 relying on it.
 
 The code for a GPU is in a library of its own. It is loaded when it is first used, so \bmad itself does not depend on it. There are two:

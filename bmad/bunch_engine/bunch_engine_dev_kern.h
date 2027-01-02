@@ -695,6 +695,12 @@ KDEV P6 eng_rad(P6 o, KCBUF a, KCBUF gt, unsigned pid, int kick_id, int seed) {
 #ifndef RKTOL
 #define RKTOL 8.0
 #endif
+#ifndef RKABS
+#define RKABS 8.0e-4
+#endif
+#ifndef RKSTEP
+#define RKSTEP 4000.0
+#endif
 typedef struct {
   REAL v[6];
 } V6;
@@ -1136,7 +1142,9 @@ KDEV REAL eng_pow_m5(REAL x) {
 }
 
 KDEV P6 eng_rk(P6 o, SL sl, KCBUF a) {
-  const REAL safety = F(0.9), err_con = F(1.89e-4), tiny = F(1.0e-30), tol_floor = F(RKTOL) * REAL_EPS;
+  const REAL safety = F(0.9), err_con = F(1.89e-4), tiny = F(1.0e-30), tol_floor = F(RKTOL) * REAL_EPS,
+             abs_floor = F(RKABS) * REAL_EPS, abs_z = F(1.0e9) * abs_floor * sl.c[16],
+             ds_most = F(RKSTEP) * REAL_EPS * sl.c[6], ds_floor = ds_most < F(5.0e-4) ? ds_most : F(5.0e-4); /* see rk_blk */
   if (!(o.al > F(0.0))) return o;
   W6 w;
   w.w[0] = o.x;
@@ -1187,18 +1195,22 @@ KDEV P6 eng_rk(P6 o, SL sl, KCBUF a) {
         break;
       } else {
         REAL sn = KSQRT(eng_abs(sl.c[10] / ds)), tol = sl.c[8] > tol_floor ? sl.c[8] : tol_floor, rel = tol / sn,
-             ab = sl.c[9] / sn;
+             ab = (sl.c[9] > abs_floor ? sl.c[9] : abs_floor) / sn;
         em = F(0.0);
         for (int k = 0; k < 6; k++) {
           REAL q = eng_abs(r.er[k] / ((eng_abs(w.w[k]) + r.sc[k] + tiny) * rel + ab));
           em = em > q ? em : q;
         }
-        REAL q = eng_abs(r.er[6] / ((sl.c[16] + r.sc[6] + tiny) * rel + sl.c[17] / sn));
+        REAL q = eng_abs(r.er[6] / ((sl.c[16] + r.sc[6] + tiny) * rel + (sl.c[17] > abs_z ? sl.c[17] : abs_z) / sn));
         em = em > q ? em : q;
-        if (em <= F(1.0)) break;
+        REAL r1 = F(1.0) + r.wn[5];
+        if (em <= F(1.0) || (eng_abs(ds) <= ds_floor && em < F(1e30) &&
+                             F(2.0) * (r.wn[1] * r.wn[1] + r.wn[3] * r.wn[3]) < r1 * r1))
+          break;
         dst = safety * ds / KSQRT(KSQRT(em));
       }
       REAL m1 = eng_abs(dst), m2 = F(0.1) * eng_abs(ds), mm = m1 > m2 ? m1 : m2;
+      if (r.ok && eng_abs(ds) > ds_floor && mm < ds_floor) mm = ds_floor;
       ds = ds < F(0.0) ? -mm : mm;
       if (s + ds == s || it == 400) {
         alive = 0;
@@ -1208,7 +1220,7 @@ KDEV P6 eng_rk(P6 o, SL sl, KCBUF a) {
     if (!alive) break;
     if (fixed)
       dsn = sl.c[1];
-    else if (em > err_con)
+    else if (em > err_con && em <= F(1.0))
       dsn = safety * ds * eng_pow_m5(em);
     else
       dsn = F(5.0) * ds;

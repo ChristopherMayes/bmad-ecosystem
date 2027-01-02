@@ -60,6 +60,12 @@
 #ifndef RKTOL
 #define RKTOL 8.0_rp
 #endif
+#ifndef RKABS
+#define RKABS 8.0e-4_rp
+#endif
+#ifndef RKSTEP
+#define RKSTEP 4000.0_rp
+#endif
 use, intrinsic :: iso_c_binding
 use bunch_engine_struct, only: tslice
 #ifdef _OPENMP
@@ -2342,14 +2348,19 @@ subroutine rk_blk (m, x, px, y, py, z, pz, al, c, a)
 integer, intent(in) :: m
 real(rp), intent(inout) :: x(m), px(m), y(m), py(m), z(m), pz(m), al(m)
 real(rp), intent(in) :: c(nc), a(*)
-real(rp), parameter :: safety = 0.9_rp, err_con = 1.89e-4_rp, tiny = 1.0e-30_rp, tol_floor = RKTOL * epsilon(1.0_rp)
+real(rp), parameter :: safety = 0.9_rp, err_con = 1.89e-4_rp, tiny = 1.0e-30_rp, tol_floor = RKTOL * epsilon(1.0_rp), &
+                       abs_floor = RKABS * epsilon(1.0_rp)
 real(rp), dimension(nv) :: s, ds, dsn, dsv, dst, dtry, em, dbr, dbn, se, so
-real(rp) w(nv,6), wn(nv,6), lo(nv,6), lon(nv,6), er(nv,7), sc(nv,7), sq, rel, ab, q, rp1, wo(nv,6)
+real(rp) w(nv,6), wn(nv,6), lo(nv,6), lon(nv,6), er(nv,7), sc(nv,7), sq, rel, ab, q, rp1, wo(nv,6), ds_floor
 integer id(nv), n(nv), it(nv), ist(nv), nmax, next, k, l, iap, nstop, istop
 logical hard(nv), ok(nv), steep(nv), acc(nv), bad(nv), fixed
 
 nmax = int(c(14))
 fixed = c(8) < 0.5_rp
+! The field is taken at s, which has a rounding error. Below some length a shorter step does not make the error smaller, and
+! near a zero of px, py or pz it would never meet the tolerance: such a step is good as it is. In FP64 no step is that short.
+! Not for angles above 45 degrees, where the particle may be turning around.
+ds_floor = min(RKSTEP * epsilon(1.0_rp) * c(7), 5.0e-4_rp)
 next = 1
 id = 0
 w = 0
@@ -2384,7 +2395,7 @@ do
     do l = 1, nv
       sq = sqrt(abs(c(11) / ds(l)))
       rel = max(c(9), tol_floor) / sq
-      ab = c(10) / sq
+      ab = max(c(10), abs_floor) / sq
       em(l) = 0
       dst(l) = rel
       dsn(l) = ab
@@ -2396,14 +2407,16 @@ do
         em(l) = merge(em(l), q, em(l) > q)
       enddo
     enddo
-    !$omp simd private(q, sq)
+    !$omp simd private(q, sq, rp1)
     do l = 1, nv
       sq = sqrt(abs(c(11) / ds(l)))
-      q = abs(er(l,7) / ((c(17) + sc(l,7) + tiny) * dst(l) + c(18) / sq))
+      rp1 = 1 + wn(l,6)
+      q = abs(er(l,7) / ((c(17) + sc(l,7) + tiny) * dst(l) + max(c(18), 1.0e9_rp * abs_floor * c(17)) / sq))
       em(l) = merge(em(l), q, em(l) > q)
-      acc(l) = ok(l) .and. em(l) <= 1
+      acc(l) = ok(l) .and. (em(l) <= 1 .or. (abs(ds(l)) <= ds_floor .and. em(l) < 1.0e30_rp .and. &
+                                              2 * (wn(l,2) * wn(l,2) + wn(l,4) * wn(l,4)) < rp1 * rp1))
       dst(l) = safety * ds(l) / sqrt(sqrt(em(l)))
-      dsn(l) = merge(safety * ds(l) * pow_m5(em(l)), 5 * ds(l), em(l) > err_con)
+      dsn(l) = merge(safety * ds(l) * pow_m5(em(l)), 5 * ds(l), em(l) > err_con .and. em(l) <= 1)
     enddo
   endif
   if (iap > 1) wo = w
@@ -2433,6 +2446,7 @@ do
       ! written out: what happens to a NaN is as on the device
       q = 0.1_rp * abs(ds(l))
       if (abs(dst(l)) > q) q = abs(dst(l))
+      if (ok(l) .and. abs(ds(l)) > ds_floor .and. q < ds_floor) q = ds_floor
       ds(l) = sign(q, ds(l))
       if (s(l) + ds(l) == s(l) .or. it(l) == 400) call store (l, .false.)
       it(l) = it(l) + 1

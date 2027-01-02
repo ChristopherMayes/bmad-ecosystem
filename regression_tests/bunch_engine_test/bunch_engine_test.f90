@@ -123,15 +123,17 @@ call test_lattice ('large')
 
 ! Runge-Kutta tracking, field maps and generalized gradients. rk_loss: a bunch so large that nearly all of it is
 ! lost inside the elements. Its particles have angles of 30 mrad and more, and there Bmad's own time is off from
-! what its z says by some 1e-5 m, so the time is not compared. gg_rough and rk_abs_ad: adaptive steps through a
-! rough map, see those lattices. In rk_abs_ad a particle that just touches the wall in Bmad can miss it in the
-! engine, hence state_tol.
+! what its z says by some 1e-5 m, so the time is not compared. rk_tight and rk_xband: cavities where the steps of a
+! particle could get too short for FP32. gg_rough and rk_abs_ad: adaptive steps through a rough map, see those
+! lattices. In rk_abs_ad a particle that just touches the wall in Bmad can miss it in the engine, hence state_tol.
 
 call test_lattice ('rk')
 call test_lattice ('rk_rad', lat_file = 'rk', damping = .true.)
 call test_lattice ('rk_loss', lat_file = 'rk', n = 400, sig_pz = 3e-2_rp, emit = 3.0_rp, check_t = .false.)
 call test_lattice ('rk0')
 call test_lattice ('rk_cav', n = 400)
+call test_lattice ('rk_tight', n = 400)
+call test_lattice ('rk_xband', n = 400)
 call test_lattice ('gg', n = 50)
 call test_lattice ('gg_rough', n = 50, tol64 = 1e-3_rp)
 call test_lattice ('gg_el', n = 50)
