@@ -650,7 +650,7 @@ end subroutine interpolate_field_batch
 
 !------------------------------------------------------------------------
 !+
-! Subroutine space_charge_3d(mesh3d, offset, at_cathode, calc_bfield, image_efield)
+! Subroutine space_charge_3d(mesh3d, offset, at_cathode, calc_bfield, image_efield, direct_field_calc)
 !
 ! Performs the space charge calculation using the integrated Green function method
 ! and FFT-based convolutions. 
@@ -672,7 +672,10 @@ end subroutine interpolate_field_batch
 !                     Default: False
 !
 !   image_efield(:,:,:,:) -- real(dp), allocatable, optional: Must be present when at_cathode if true.
-!                       
+!
+!   direct_field_calc -- logical, optional: If True, the field is computed with the integrated Green function
+!                       of each field component instead of from the potential. See osc_freespace_solver2.
+!                       Default is False.
 !
 ! Output:
 !   mesh3d        -- mesh3d_struct: populated with %efield, and optionally %bfield                             
@@ -688,13 +691,13 @@ end subroutine interpolate_field_batch
 !     
 !
 !-
-subroutine space_charge_3d(mesh3d, offset, at_cathode, calc_bfield, image_efield)
+subroutine space_charge_3d(mesh3d, offset, at_cathode, calc_bfield, image_efield, direct_field_calc)
 use physical_constants, only: c_light
 type(mesh3d_struct) :: mesh3d
 real(dp), allocatable, dimension(:,:,:,:), optional :: image_efield   ! electric field grid
 real(dp), optional :: offset(3)
 real(dp) :: offset0(3), beta
-logical, optional :: at_cathode, calc_bfield
+logical, optional :: at_cathode, calc_bfield, direct_field_calc
 logical :: bcalc
 
 if (present(calc_bfield)) then
@@ -710,7 +713,8 @@ else
 endif
 
 ! Free space field
-call osc_freespace_solver2(mesh3d%rho, mesh3d%gamma, mesh3d%delta, efield=mesh3d%efield, offset=offset0)
+call osc_freespace_solver2(mesh3d%rho, mesh3d%gamma, mesh3d%delta, efield=mesh3d%efield, offset=offset0, &
+                           direct_field_calc=direct_field_calc)
 
 ! Optional B field
 if (bcalc) then
@@ -735,7 +739,7 @@ offset0(3) = offset0(3) + 2*mesh3d%min(3) + (mesh3d%max(3)-mesh3d%min(3))
 
 ! Flip the charge mesh in z, with opposite charge sign
 call osc_freespace_solver2(-mesh3d%rho(:,:,size(mesh3d%rho,3):1:-1), &
-  mesh3d%gamma, mesh3d%delta, efield=image_efield, offset=offset0)  
+  mesh3d%gamma, mesh3d%delta, efield=image_efield, offset=offset0, direct_field_calc=direct_field_calc)
   
   
 ! Finally add fields
@@ -753,17 +757,26 @@ end subroutine
 
 !------------------------------------------------------------------------
 !+
-! Subroutine osc_freespace_solver2(rho, gamma, delta, efield, phi, offset)
+! Subroutine osc_freespace_solver2(rho, gamma, delta, efield, phi, offset, direct_field_calc)
 !
-! Deposits particle arrays onto mesh
+! Free space potential and electric field of the charge on a mesh, using integrated Green functions
+! and FFT-based convolutions.
+!
+! By default the field is computed from the potential of the rest frame by differences of fourth order:
+!     Ex = -gamma * d(phi)/dx,   Ey = -gamma * d(phi)/dy,   Ez = -d(phi)/dz / gamma
+! This is accurate for any shape of the mesh cells.
+!
+! With direct_field_calc = True the field is instead the convolution of the charge with the integrated Green function
+! of each field component. That is the exact field of uniform bricks of charge at the centers of the bricks. It is 
+! accurate if no cell is long compared with the size of the bunch in the other directions. If a cell is long, 
+! the field component along it is too small, since that component is largest near the faces between the bricks. 
+! This is the case for Ez if the cell length in the rest frame, gamma*dz, is larger than the transverse bunch size, 
+! and for Ex and Ey if dx and dy are larger than the length of a short bunch in its rest frame. 
 !
 ! Input:
 !   rho          -- REAL64(:,:,:): charge density array in x, y, z
 !   delta        -- REAL64(3): vector of grid spacings dx, dy, dz
 !   gamma        -- REAL64: relativistic gamma
-!   icomp        -- integer: Field component requested:
-!                        0: phi (scalar potential)
-!                       
 !
 !   efield        -- REAL64(:,:,:,3), optional: allocated electric field array to populate.
 !                      
@@ -781,9 +794,12 @@ end subroutine
 !                        For example, an offset of (0,0,10) can be used to compute 
 !                        the field at z=+10 m relative to rho. 
 !
+!   direct_field_calc -- logical, optional: If True, compute the field with the Green functions of the field
+!                    components instead of from the potential. Default is False.
+!
 ! Output:
-!   efield        -- REAL64(:,:,:,:) : electric field                                 
-!   phi           -- REAL64(:,:,:)   : potential
+!   efield        -- REAL64(:,:,:,:) : electric field in the lab frame
+!   phi           -- REAL64(:,:,:)   : potential in the rest frame
 !
 !
 ! Notes: 
@@ -793,7 +809,7 @@ end subroutine
 !     Bz = 0
 !
 !-
-subroutine osc_freespace_solver2(rho, gamma, delta, efield, phi, offset)
+subroutine osc_freespace_solver2(rho, gamma, delta, efield, phi, offset, direct_field_calc)
 use physical_constants, only: fourpi, eps_0_vac
 
 
@@ -802,6 +818,7 @@ real(dp), intent(in) :: gamma, delta(3)
 real(dp), optional, intent(out), dimension(:,:,:,:) :: efield
 real(dp), optional, intent(out), dimension(:,:,:) :: phi
 real(dp), intent(in), optional :: offset(3)
+logical, intent(in), optional :: direct_field_calc
 ! Persistent scratch arrays — only reallocated when doubled mesh size changes
 complex(dp), allocatable, save, dimension(:,:,:) :: crho, cgrn
 integer, save :: alloc_nx2 = 0, alloc_ny2 = 0, alloc_nz2 = 0
@@ -815,9 +832,10 @@ logical, save :: grn_cache_valid(0:3) = .false.
 real(dp) :: factr, offset_eff(3)
 real(dp), parameter :: fpei = 1 / (fourpi * eps_0_vac)
 
+real(dp), allocatable :: pot(:,:,:)
 integer :: nx, ny, nz, nx2, ny2, nz2
 integer :: icomp, ishift, jshift, kshift
-logical :: cache_hit
+logical :: cache_hit, direct, from_pot
 
 ! Sizes
 nx = size(rho, 1); ny = size(rho, 2); nz = size(rho, 3)
@@ -871,10 +889,15 @@ crho(1:nx, ny+1:ny2, :) = 0
 crho(1:nx, 1:ny, nz+1:nz2) = 0
 call ccfft3d(crho, crho, [1,1,1], nx2, ny2, nz2, 0) 
 
+! The field comes from the potential unless the direct calculation is asked for.
+direct = .false.
+if (present(direct_field_calc)) direct = direct_field_calc
+from_pot = (present(efield) .and. .not. direct)
+
 ! Loop over phi, Ex, Ey, Ez
 do icomp=0, 3
-  if ((icomp == 0) .and. (.not. present(phi))) cycle
-  if ((icomp == 1) .and. (.not. present(efield))) exit
+  if ((icomp == 0) .and. (.not. present(phi)) .and. (.not. from_pot)) cycle
+  if ((icomp == 1) .and. ((.not. present(efield)) .or. from_pot)) exit
 
   if (grn_cache_valid(icomp)) then
     ! Cache hit: multiply directly from cached FFT'd Green function
@@ -900,7 +923,11 @@ do icomp=0, 3
   factr = fpei/(nx2*ny2*nz2)
   
   if (icomp == 0) then
-    phi(:,:,:) = factr * real(cgrn(1+ishift:nx+ishift, 1+jshift:ny+jshift, 1+kshift:nz+kshift), dp)  
+    allocate (pot(nx, ny, nz))
+    pot = factr * real(cgrn(1+ishift:nx+ishift, 1+jshift:ny+jshift, 1+kshift:nz+kshift), dp)
+    if (present(phi)) phi = pot
+    if (from_pot) call osc_field_from_potential(pot, gamma, delta, efield)
+    deallocate (pot)
   else
     efield(:,:,:,icomp) = factr * real(cgrn(1+ishift:nx+ishift, 1+jshift:ny+jshift, 1+kshift:nz+kshift), dp)
   endif
@@ -908,6 +935,106 @@ do icomp=0, 3
 enddo
 
 end subroutine osc_freespace_solver2
+
+!------------------------------------------------------------------------
+!+
+! Subroutine osc_field_from_potential(pot, gamma, delta, efield)
+!
+! Electric field in the lab frame from the potential of the rest frame on the mesh:
+!     Ex = -gamma * d(pot)/dx,   Ey = -gamma * d(pot)/dy,   Ez = -d(pot)/dz / gamma
+!
+! The derivatives are differences of fourth order, one-sided at the two points at each end of a mesh line. 
+! A direction with 3 or 4 mesh points uses differences of second order, one with 2 points the difference of the two,
+! and with a single point the field component along that direction is zero.
+!
+! Input:
+!   pot(:,:,:)      -- real(dp): Potential in the rest frame.
+!   gamma           -- real(dp): Relativistic gamma.
+!   delta(3)        -- real(dp): Grid spacings dx, dy, dz in the lab frame.
+!
+! Output:
+!   efield(:,:,:,:) -- real(dp): Electric field. The last index is the component.
+!-
+subroutine osc_field_from_potential(pot, gamma, delta, efield)
+
+real(dp), intent(in) :: pot(:,:,:), gamma, delta(3)
+real(dp), intent(out) :: efield(:,:,:,:)
+real(dp) :: f
+integer :: n(3), i, j, k, m
+
+n = shape(pot)
+
+! d/dx
+
+m = n(1);  f = -gamma / (12 * delta(1))
+!$OMP PARALLEL DO PRIVATE(j, k)
+do k = 1, n(3)
+  do j = 1, n(2)
+    call diff_line(pot(:,j,k), m, f, efield(:,j,k,1))
+  enddo
+enddo
+!$OMP END PARALLEL DO
+
+! d/dy
+
+m = n(2);  f = -gamma / (12 * delta(2))
+!$OMP PARALLEL DO PRIVATE(i, k)
+do k = 1, n(3)
+  do i = 1, n(1)
+    call diff_line(pot(i,:,k), m, f, efield(i,:,k,2))
+  enddo
+enddo
+!$OMP END PARALLEL DO
+
+! d/dz
+
+m = n(3);  f = -1 / (12 * delta(3) * gamma)
+!$OMP PARALLEL DO PRIVATE(i, j)
+do j = 1, n(2)
+  do i = 1, n(1)
+    call diff_line(pot(i,j,:), m, f, efield(i,j,:,3))
+  enddo
+enddo
+!$OMP END PARALLEL DO
+
+!------------------------------------------------------------------------
+contains
+
+! d = f12 * 12 * h * dp/dx along one mesh line, where h is the mesh spacing.
+
+subroutine diff_line(p, m, f12, d)
+
+integer, intent(in) :: m
+real(dp), intent(in) :: p(m), f12
+real(dp), intent(out) :: d(m)
+integer :: i
+
+if (m >= 5) then
+  do i = 3, m-2
+    d(i) = f12 * (p(i-2) - 8*p(i-1) + 8*p(i+1) - p(i+2))
+  enddo
+  d(1)   =  f12 * (-25*p(1) + 48*p(2)   - 36*p(3)   + 16*p(4)   - 3*p(5))
+  d(2)   =  f12 * (-3*p(1)  - 10*p(2)   + 18*p(3)   - 6*p(4)    + p(5))
+  d(m-1) = -f12 * (-3*p(m)  - 10*p(m-1) + 18*p(m-2) - 6*p(m-3)  + p(m-4))
+  d(m)   = -f12 * (-25*p(m) + 48*p(m-1) - 36*p(m-2) + 16*p(m-3) - 3*p(m-4))
+
+elseif (m >= 3) then
+  do i = 2, m-1
+    d(i) = 6 * f12 * (p(i+1) - p(i-1))
+  enddo
+  d(1) =  6 * f12 * (-3*p(1) + 4*p(2)   - p(3))
+  d(m) = -6 * f12 * (-3*p(m) + 4*p(m-1) - p(m-2))
+
+elseif (m == 2) then
+  d = 12 * f12 * (p(2) - p(1))
+
+else
+  d = 0
+endif
+
+end subroutine diff_line
+
+end subroutine osc_field_from_potential
 
 
 !------------------------------------------------------------------------

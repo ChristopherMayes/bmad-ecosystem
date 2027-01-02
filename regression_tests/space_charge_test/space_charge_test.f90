@@ -22,10 +22,13 @@ logical err
 integer i
 
 integer, parameter :: nx = 10, ny = 10, nz = 14
-real(rp) rho(nx,ny,nz), e_fft(nx,ny,nz,3), e_sum(nx,ny,nz), delta(3), offset(3), diff(3)
+real(rp) rho(nx,ny,nz), e_fft(nx,ny,nz,3), phi_fft(nx,ny,nz), e_sum(nx,ny,nz), delta(3), offset(3), diff(0:3)
 complex(rp) cgrn(2*nx,2*ny,2*nz)
 integer j, k, ir, jr, kr, ic, it
 character(40) name
+
+integer, parameter :: ng = 32
+real(rp) rho_g(ng,ng,ng), e_g(ng,ng,ng,3), gamma, sig(3), r(3), e_exact(3), sum_ee(3), sum_e2(3), ratio(3,2)
 
 !
 
@@ -139,8 +142,9 @@ write (1, '(a, es20.10)') '"grid:vec(6)" ABS  3e-12', delp%vec(6)
 write (1, '(a, es20.10)') '"grid:s"      ABS  1e-10', p%s
 write (1, '(a, es20.10)') '"grid:t"      ABS  1e-17', p%t
 
-! The FFT convolution of the free space solver against the direct sum over the mesh with the same Green function.
-! Normalize each component's error by its peak direct-sum field. The offset case models the image charge.
+! The FFT convolution of the free space solver against the direct sum over the mesh with the same Green function,
+! for the potential and for the field components computed with their own Green functions.
+! Normalize each error by the peak of the direct sum. The offset case models the image charge.
 
 do k = 1, nz
   do j = 1, ny
@@ -155,9 +159,9 @@ delta = [1.0e-4_rp, 1.2e-4_rp, 2.0e-5_rp]
 do it = 1, 2
   offset = 0
   if (it == 2) offset(3) = 40 * nz * delta(3)
-  call osc_freespace_solver2 (rho, 1.002_rp, delta, efield = e_fft, offset = offset)
+  call osc_freespace_solver2 (rho, 1.002_rp, delta, efield = e_fft, phi = phi_fft, offset = offset, direct_field_calc = .true.)
 
-  do ic = 1, 3
+  do ic = 0, 3
     call osc_get_cgrn_freespace (cgrn, delta, 1.002_rp, ic, offset = offset)
     do k = 1, nz
       do j = 1, ny
@@ -174,12 +178,85 @@ do it = 1, 2
       enddo
     enddo
     e_sum = e_sum / (fourpi * eps_0_vac)
-    diff(ic) = maxval(abs(e_fft(:,:,:,ic) - e_sum)) / maxval(abs(e_sum))
+    if (ic == 0) then
+      diff(ic) = maxval(abs(phi_fft - e_sum)) / maxval(abs(e_sum))
+    else
+      diff(ic) = maxval(abs(e_fft(:,:,:,ic) - e_sum)) / maxval(abs(e_sum))
+    endif
   enddo
 
   name = '"fft_vs_sum"'
   if (it == 2) name = '"fft_vs_sum:offset"'
-  write (1, '(2a, 3es12.2)') trim(name), ' ABS  1e-11', diff
+  write (1, '(2a, 4es12.2)') trim(name), ' ABS  1e-11', diff
 enddo
+
+! The field of a Gaussian bunch on the mesh against the exact field: Ex and Ez of the solver over the exact ones
+! (least squares over the mesh points, weighted with the charge), with the field from the potential, which is the
+! default, and with the field computed directly. The first bunch has mesh cells that are long in its rest frame
+! compared with its width, the second one is a pancake with cells that are wide compared with its length.
+! The direct calculation is low for the field component along the long side of the cells.
+
+do it = 1, 2
+  if (it == 1) then
+    gamma = 100;     sig = [0.28e-3_rp, 0.28e-3_rp, 0.8e-3_rp]
+  else
+    gamma = 1.2_rp;  sig = [1e-3_rp, 1e-3_rp, 2e-5_rp]
+  endif
+
+  delta = 2 * 4.6_rp * sig / (ng - 1)
+  do k = 1, ng;  do j = 1, ng;  do i = 1, ng
+    r = ([i, j, k] - 0.5_rp * (ng + 1)) * delta
+    rho_g(i,j,k) = exp(-0.5_rp * sum((r/sig)**2))
+  enddo;  enddo;  enddo
+  rho_g = rho_g * 1e-10_rp / sum(rho_g)
+
+  do ic = 1, 2
+    call osc_freespace_solver2 (rho_g, gamma, delta, efield = e_g, direct_field_calc = (ic == 2))
+    sum_ee = 0;  sum_e2 = 0
+    do k = 1, ng;  do j = 1, ng;  do i = 1, ng
+      if (rho_g(i,j,k) < 1e-4_rp * maxval(rho_g)) cycle
+      r = ([i, j, k] - 0.5_rp * (ng + 1)) * delta
+      call gaussian_field (r, sig, gamma, 1e-10_rp, e_exact)
+      sum_ee = sum_ee + rho_g(i,j,k) * e_exact * e_g(i,j,k,:)
+      sum_e2 = sum_e2 + rho_g(i,j,k) * e_exact**2
+    enddo;  enddo;  enddo
+    ratio(:,ic) = sum_ee / sum_e2
+  enddo
+
+  name = '"gaussian_long:ex_ez'
+  if (it == 2) name = '"gaussian_pancake:ex_ez'
+  write (1, '(2a, 2f12.6)') trim(name), '"         ABS  1e-6', ratio(1,1), ratio(3,1)
+  write (1, '(2a, 2f12.6)') trim(name), ':direct"  ABS  1e-6', ratio(1,2), ratio(3,2)
+enddo
+
+!------------------------------------------------------------------------
+contains
+
+! Field in the lab frame at r of a Gaussian bunch with sizes sig and the given charge, moving with gamma along z.
+! The potential in the rest frame, where the bunch is gamma times longer, is
+!   phi = Q/(4 pi eps_0) (2/sqrt(pi)) Integral_0^inf dt exp(-sum_i x_i^2 t^2/(1 + 2 sig_i^2 t^2)) / prod_i sqrt(1 + 2 sig_i^2 t^2)
+! Ez is the same in both frames and the transverse field is gamma times larger in the lab frame.
+
+subroutine gaussian_field (r, sig, gamma, charge, field)
+
+real(rp) r(3), sig(3), gamma, charge, field(3), x(3), s(3), a(3), t, u0, du, f
+integer it
+integer, parameter :: nt = 1200
+
+x = r * [1.0_rp, 1.0_rp, gamma]
+s = sig * [1.0_rp, 1.0_rp, gamma]
+u0 = log(1e-3_rp / maxval(s));  du = (log(1e4_rp / minval(s)) - u0) / (nt - 1)
+
+field = 0
+do it = 1, nt
+  t = exp(u0 + (it-1)*du)
+  a = 1 + 2 * s**2 * t**2
+  f = exp(-sum(x**2 * t**2 / a)) / sqrt(product(a)) * t * du
+  field = field + 2 * x * t**2 / a * f
+enddo
+
+field = field * [gamma, gamma, 1.0_rp] * 2 / sqrt(pi) * charge / (fourpi * eps_0_vac)
+
+end subroutine gaussian_field
 
 end program

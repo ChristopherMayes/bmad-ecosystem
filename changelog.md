@@ -10,6 +10,14 @@ Types of entries:
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+- 2027-01-02 Fixed: The space charge field of the `fft_3d` and `cathode_fft_3d` methods is now calculated from the potential
+  by differences of fourth order. Issue #2385. Before, each field component was calculated with its own integrated Green
+  function, which gives too small a field along a direction in which a mesh cell is long compared with the bunch size in
+  the other directions. For a bunch whose cell length in the rest frame is 80 times its width (50 MeV, 32 mesh points), the
+  longitudinal field was less than half of the correct value. The transverse field of a short bunch near a cathode was up to 10%
+  low. Results with these methods will change. The old calculation is available with the `direct_field_calc` argument
+  of `space_charge_3d` and `osc_freespace_solver2`.
+
 - 2027-01-01 Fixed: Radiation damping and excitation in `sad_mult`, `sol_quad`, and `solenoid` elements. Issue #2364. The
   canonical momentum was used for the direction of motion in place of the kinetic momentum. This affected `emit_6d`,
   tracking with radiation, and the integrals used for the spin polarization calculation in Tao.
