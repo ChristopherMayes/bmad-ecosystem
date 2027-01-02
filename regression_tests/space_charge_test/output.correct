@@ -14,21 +14,25 @@
 "bbi_kick4-dnk"  ABS 1e-10   -6.2831672431E-01    8.3775423615E-07    8.3775423615E-07   -1.2566235526E+00
 "bbi_kick4-lin-nk"   ABS 1e-10   -6.2831853072E-03   -4.9767804413E-02
 "bbi_kick4-lin-dnk"  ABS 1e-10   -6.2831853072E-01    0.0000000000E+00    0.0000000000E+00   -1.2441951103E+00
-"cathode_sc:vec(1)" ABS  2e-07    2.9528828475E-03
-"cathode_sc:vec(2)" ABS  2e-07    5.8286427974E-03
-"cathode_sc:vec(3)" ABS  2e-07    3.4891748507E-03
-"cathode_sc:vec(4)" ABS  2e-07    7.0981987729E-03
-"cathode_sc:vec(5)" ABS  5e-07    2.4559087757E-03
-"cathode_sc:vec(6)" ABS  3e-06    1.8870390405E-03
+"cathode_sc:vec(1)" ABS  2e-07    3.3216137231E-03
+"cathode_sc:vec(2)" ABS  2e-07    6.4268433398E-03
+"cathode_sc:vec(3)" ABS  2e-07    3.1554117358E-03
+"cathode_sc:vec(4)" ABS  4e-07    6.2749417633E-03
+"cathode_sc:vec(5)" ABS  5e-07    2.3995796582E-03
+"cathode_sc:vec(6)" ABS  5e-06    2.8999040097E-03
 "cathode_sc:s"      ABS  1e-10    5.0000000000E-01
-"cathode_sc:t"      ABS  1e-10    1.8741656265E-09
-"grid:vec(1)" ABS  2e-12   -2.1256540329E-03
-"grid:vec(2)" ABS  2e-12   -8.4530180160E-04
-"grid:vec(3)" ABS  2e-12    2.2341842185E-03
-"grid:vec(4)" ABS  2e-12    8.7760724671E-04
-"grid:vec(5)" ABS  3e-12   -1.3866537552E-05
-"grid:vec(6)" ABS  3e-12   -1.6415005375E-03
+"cathode_sc:t"      ABS  1e-10    1.8743723960E-09
+"grid:vec(1)" ABS  2e-12   -2.2251992729E-03
+"grid:vec(2)" ABS  2e-12   -6.9323615387E-04
+"grid:vec(3)" ABS  2e-12    2.0367938571E-03
+"grid:vec(4)" ABS  2e-12    5.9620531695E-04
+"grid:vec(5)" ABS  3e-12   -1.4037873280E-05
+"grid:vec(6)" ABS  3e-12   -1.7122431073E-03
 "grid:s"      ABS  1e-10    4.0000000000E+00
-"grid:t"      ABS  1e-17    1.3360116981E-08
-"fft_vs_sum" ABS  1e-11    0.00E+00    0.00E+00    0.00E+00
-"fft_vs_sum:offset" ABS  1e-11    0.00E+00    0.00E+00    0.00E+00
+"grid:t"      ABS  1e-17    1.3360117554E-08
+"fft_vs_sum" ABS  1e-11    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+"fft_vs_sum:offset" ABS  1e-11    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+"gaussian_long:ex_ez"         ABS  1e-6    0.995451    0.996231
+"gaussian_long:ex_ez:direct"  ABS  1e-6    0.991534    0.464314
+"gaussian_pancake:ex_ez"         ABS  1e-6    0.993256    0.997102
+"gaussian_pancake:ex_ez:direct"  ABS  1e-6    0.935940    0.995184
